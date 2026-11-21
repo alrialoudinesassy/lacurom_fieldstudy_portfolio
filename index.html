@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Field Study 1 & 2 C | WVSU College of Education | BECE 2026–2027</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>WEST VISAYAS STATE UNIVERSITY</h1>
+    <h2>College of Education</h2>
+    <div class="subtitle">Bachelor of Early Childhood Education<br>Field Study 1 and 2 C &nbsp;|&nbsp; 2026 to 2027</div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><button class="nav-btn active" data-section="home">Home</button></li>
+      <li><button class="nav-btn" data-section="calendar">Calendar</button></li>
+      <li><button class="nav-btn" data-section="unit1">Unit 1</button></li>
+      <li><button class="nav-btn" data-section="unit2">Unit 2</button></li>
+      <li><button class="nav-btn" data-section="unit3">Unit 3</button></li>
+      <li><button class="nav-btn" data-section="unit4">Unit 4</button></li>
+      <li><button class="nav-btn" data-section="unit5">Unit 5</button></li>
+      <li><button class="nav-btn" data-section="unit6">Unit 6</button></li>
+      <li><button class="nav-btn" data-section="portfolio">My Portfolio</button></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="active">
+      <div class="home-hero">
+        <h2>Field Study Workbook</h2>
+        <p>Interactive digital version of your FS 1 & 2 C guide. Fill checklists, matrices, and reflections. Your progress is saved automatically in this browser.</p>
+        <div class="progress-bar"><div class="progress-fill" id="overall-progress"></div></div>
+        <p id="progress-text">Loading progress...</p>
+        <div style="margin-top:1.5rem;">
+          <button class="btn" onclick="exportData()">Export All Data (JSON)</button>
+          <button class="btn btn-outline" onclick="clearAllData()">Clear All Saved Data</button>
+        </div>
+      </div>
+
+      <h3>Quick Overview of Units</h3>
+      <div class="objectives">
+        <strong>Unit 1:</strong> Overview of Field Study 1 — Nature, guidelines, observation protocols, e-portfolio<br>
+        <strong>Unit 2:</strong> The School Environment and Learner — Campus & classroom physical environment<br>
+        <strong>Unit 3:</strong> Learner’s Characteristics & Development — Target learner tracking & theories<br>
+        <strong>Unit 4:</strong> Classroom Management and Routines — Transitions, discipline, reinforcement<br>
+        <strong>Unit 5:</strong> Teacher’s Pedagogical Approaches — Lesson delivery & materials<br>
+        <strong>Unit 6:</strong> Assessment Practices — Formative/summative alignment & documentation
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="calendar">
+      <h2 class="unit-title">📅 Field Study Calendar 2026–2027</h2>
+      <p>Click any date to add a note or toggle a highlight.</p>
+      <div id="calendar-container" class="calendar-grid"></div>
+    </section>
+
+    <!-- UNIT 1 -->
+    <section id="unit1">
+      <h2 class="unit-title">UNIT 1: Overview of Field Study 1</h2>
+
+      <div class="objectives">
+        <strong>Unit Objectives</strong><br>
+        At the end of the unit, the students must have:<br>
+        1. demonstrated understanding of the nature, guidelines, observation protocols, and expectations of Field Study 1; and<br>
+        2. demonstrated a full grasp of how one’s take-aways from the course be compiled and presented in an e-portfolio.
+      </div>
+
+      <h3>Topics</h3>
+      <ol>
+        <li>The nature of FS 1</li>
+        <li>Suggested Guidelines for Field Study Students</li>
+        <li>Some Notes & Ticklers on Observation</li>
+        <li>FS 1 Expectations</li>
+        <li>The e-Portfolio</li>
+      </ol>
+
+      <h3>The Nature of Field Study 1</h3>
+      <p>A first experiential learning course which will immerse a future teacher in an actual classroom situation and learning environment where direct observation of teaching-learning episodes that focuses on the application of educational theories learned in the content and pedagogy courses. This is followed by Field Study 2 where the future teacher assists and participates in guided actual teaching-learning process. The conduct of action research begins in this course and concludes during teaching internship.</p>
+
+      <h3>Suggested Guidelines for Field Study Student</h3>
+      <p>This will help you in the successful conduct of their Field Study Course. The FS students:</p>
+      <ol>
+        <li>are required to accomplished successfully the activities in at least 54 hours in one semester to earn a unit.</li>
+        <li>secure appropriate FS permit and undergo orientation/briefing before they are deployed in cooperating schools.</li>
+        <li>observe classes or may work with a partner. A Field Study partner is one whom one can discuss and work with after the FS experience.</li>
+        <li>wear official school/university uniform during the FS in the cooperating school.</li>
+        <li>demonstrate personal qualities that reflect a good image of a teacher. These qualities include courtesy, respect, honesty, diligence, open-mindedness, critical thinking and others.</li>
+        <li>demonstrate proper behavior in the presence of learners, teachers and school personnel, administration and parents.</li>
+        <li>request signature of the Resource Teacher or the FS faculty immediately after the activity has been done.</li>
+        <li>are required to prepare an e-portfolio for every FS course.</li>
+      </ol>
+
+      <h3>Some Notes & Ticklers on Observation</h3>
+      <p>Observation is the core of FS 1. Observation experiences will make you aware of the teaching attitudes, beliefs and classroom practices that are effective in the teaching and learning, by witnessing up close experiences’ teachers in actual teaching-learning situations.</p>
+      <p><strong>Three major objects of observation:</strong></p>
+      <ol>
+        <li><strong>Environment</strong> – serves as the context (classrooms, learning spaces activities) in which teaching-learning (T-L) occur.</li>
+        <li><strong>Learners</strong> – whose growth and development, characteristics and diversity influence how they interact, how they respond to teaching, shown in their on-task and off-task behaviour.</li>
+        <li><strong>Teachers</strong> – who are the guide and facilitators, managers of learning, the techniques they use, their philosophy of education, their personal and professional characteristics that influence their teaching and learning strategies.</li>
+      </ol>
+
+      <h4>Before and During Observation</h4>
+      <p><em>Remember: OBSERVING IS NOT SIMPLY SEEING OR LOOKING. A skilled observer learns with purpose, focus and intentionality.</em></p>
+      <p><strong>PURPOSE.</strong> Have a clear understanding of the intended outcome of the activity. You are a non-participant. You remain unobtrusive. Try not to cause any unintended effect in one of the major objects of observation.</p>
+      <p><strong>FOCUS.</strong> You will be overwhelmed by many things on what’s going on during observation. When your purpose is clear, it is easier to tune in and select what to observe. When you specify your focus, you can pay close attention to details. Make your observation multi-sensorial. Use your senses. Look closely. Listen intently. Note the smell of the surroundings, even the teachers and learners (discreetly, of course).</p>
+      <p><strong>INTENTIONALITY.</strong> You are guided by your purpose of how you will go about your observation. Vital here is clearly knowing you will record and document your observations.</p>
+
+      <h4>Suggested strategies on how to record and document efficiently:</h4>
+      <ul>
+        <li>Use tables/matrices, checklist that you can fill out with data as you are observing.</li>
+        <li>Write brief notes of details you see while using a checklist.</li>
+        <li>Have a small notebook, pad, sticky notes ready for jotting additional notes.</li>
+        <li>Use apps to record your observations data.</li>
+        <li>Draw sketches or observational drawings.</li>
+        <li>Tally behaviour.</li>
+        <li>Make lists.</li>
+        <li>Write transcripts. This is important when you are interviewing the RT or having an anecdotal record.</li>
+        <li>Use audio or video gadget/equipment to record data with permission from the teacher and the learner/s. Some schools require parental consent.</li>
+        <li>Takes pictures with permission as well.</li>
+      </ul>
+
+      <h4>After Observation</h4>
+      <p>After collecting the needed data, you are ready to analyze the data. Be guided with the analysis questions. Be objective and non-judgemental. It is vital to be aware of your own biases that may affect your analysis.</p>
+      <p>After analysis, you must reflect what you have learned from your observation. Ponder and contemplate and derive insights on how the experience connects to you. Express how your perspectives have been reinforced or have been changed. Share how your FS experience links to your future role as a teacher.</p>
+
+      <div style="border: 2px solid #ccc; padding: 1rem; margin: 1.5rem 0; background: #fafafa; border-radius: 8px;">
+        <p><strong>OBSERVE.</strong> I shall look and see and listen and hear. I should be able to record what I see and hear.</p>
+        <p><strong>ANALYZE.</strong> I shall examine closely what I observed, relate it to the theories, principles and concepts that I already know.</p>
+        <p><strong>REFLECT.</strong> I shall think deeply of what I have observed, connect it to my past experiences, present undertakings and future goals and plans as a teacher.</p>
+      </div>
+
+      <h3>My Notes on Unit 1</h3>
+      <textarea class="autosave" data-key="u1-notes" placeholder="Write your personal notes, insights, or questions about Unit 1..."></textarea>
+      <span class="save-status" id="save-u1">Saved</span>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section id="unit2">
+      <h2 class="unit-title">UNIT 2: THE SCHOOL ENVIRONMENT AND LEARNER</h2>
+
+      <div class="objectives">
+        <strong>I. Objective:</strong> Determine how the physical environment impacts student learning.<br>
+        <strong>II. Observation Focus:</strong> Walk around the campus and check available facilities (library, clinic, laboratory). Are rooms well-ventilated and well-lighted?<br>
+        <strong>III. Reflection:</strong> How does the physical setup of the room (e.g., seating arrangement, bulletin boards) promote or hinder learning?
+      </div>
+
+      <h3>A. CAMPUS-WIDE ACCESSIBILITY & SAFETY CHECKLIST</h3>
+      <p>TASK 1: As you explore the school campus, look at the facilities through the lens of a 5-to-8-year-old child.</p>
+
+      <table class="checklist">
+        <thead>
+          <tr>
+            <th>Facility</th>
+            <th>Child-Friendly Indicators to Observe</th>
+            <th>Status (Yes / No)</th>
+            <th>Field Notes & Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>School Gate & Pathways</td>
+            <td>Are there separate walkways for small children away from vehicles?</td>
+            <td class="yesno-cell" data-key="u2-gate-status"></td>
+            <td><textarea class="autosave" data-key="u2-gate-notes" placeholder="Notes..."></textarea></td>
+          </tr>
+          <tr>
+            <td>Playground / Gym</td>
+            <td>Is the play equipment scaled for small children? Is the ground soft (grass/sand)?</td>
+            <td class="yesno-cell" data-key="u2-play-status"></td>
+            <td><textarea class="autosave" data-key="u2-play-notes" placeholder="Notes..."></textarea></td>
+          </tr>
+          <tr>
+            <td>Medical Clinic</td>
+            <td>Is it easily reachable? Does it stock child-sized first aid kits?</td>
+            <td class="yesno-cell" data-key="u2-clinic-status"></td>
+            <td><textarea class="autosave" data-key="u2-clinic-notes" placeholder="Notes..."></textarea></td>
+          </tr>
+          <tr>
+            <td>School Canteen</td>
+            <td>Are counters low enough for a young learner to see and reach?</td>
+            <td class="yesno-cell" data-key="u2-canteen-status"></td>
+            <td><textarea class="autosave" data-key="u2-canteen-notes" placeholder="Notes..."></textarea></td>
+          </tr>
+          <tr>
+            <td>Comfort Rooms (CR)</td>
+            <td>Are the toilet bowls, sinks, and door handles set at a lower height?</td>
+            <td class="yesno-cell" data-key="u2-cr-status"></td>
+            <td><textarea class="autosave" data-key="u2-cr-notes" placeholder="Notes..."></textarea></td>
+          </tr>
+          <tr>
+            <td>Drinking Stations</td>
+            <td>Can a Kindergarten student access the water source independently?</td>
+            <td class="yesno-cell" data-key="u2-drink-status"></td>
+            <td><textarea class="autosave" data-key="u2-drink-notes" placeholder="Notes..."></textarea></td>
+          </tr>
+          <tr>
+            <td>Others (pls. specify)</td>
+            <td colspan="3"><input type="text" class="autosave" data-key="u2-others" placeholder="Specify other facilities..."></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>B. KEY STAGE 1 CLASSROOM ENVIRONMENTAL MATRIX</h3>
+      <p>Observe your assigned Key Stage 1 classroom. Evaluate how well the physical environment supports early childhood development principles.</p>
+      <ul>
+        <li><strong>Seating Flexibility:</strong> Are tables and chairs lightweight and easily movable for group play, circle time, or storytelling?<br>
+          <textarea class="autosave" data-key="u2-seating" placeholder="Your observation..."></textarea></li>
+        <li><strong>Display Height:</strong> Are visual aids, alphabet charts, and student artwork posted at the eye level of a sitting or standing child?<br>
+          <textarea class="autosave" data-key="u2-display" placeholder="Your observation..."></textarea></li>
+        <li><strong>Learning Corners:</strong> Is there a dedicated reading/story corner, a play/blocks area, or a quiet space for emotional regulation?<br>
+          <textarea class="autosave" data-key="u2-corners" placeholder="Your observation..."></textarea></li>
+        <li><strong>Lighting and Air:</strong> Is the room cool enough to prevent small children from becoming irritable, restless, or sleepy? Where are the windows and the location of the room is in the building?<br>
+          <textarea class="autosave" data-key="u2-light" placeholder="Your observation..."></textarea></li>
+        <li><strong>Storage Accessibility:</strong> Are cubbies, toy bins, and book racks open and labeled so kids can practice returning items independently? Some are labeled (wagons, glues, yarn) Some are not.<br>
+          <textarea class="autosave" data-key="u2-storage" placeholder="Your observation..."></textarea></li>
+      </ul>
+
+      <h3>C. ANALYTICAL GUIDE QUESTIONS</h3>
+      <p>Analyze your gathered data by connecting it to Early Childhood Education theories:</p>
+      <ol>
+        <li><strong>Jean Piaget’s Preoperational to Concrete Operational Transition:</strong> How do the concrete, physical learning materials in the room (e.g., counting blocks, plastic shapes, real objects) help Key Stage 1 learners grasp abstract concepts?<br>
+          <textarea class="autosave" data-key="u2-piaget" placeholder="Your analysis..."></textarea></li>
+        <li><strong>Safety & Autonomy (Erik Erikson):</strong> Does the bathroom setup or canteen counter allow the child to be independent (Autonomy vs. Shame/Doubt), or must they constantly ask adults for assistance?<br>
+          <textarea class="autosave" data-key="u2-erikson" placeholder="Your analysis..."></textarea></li>
+        <li><strong>Overstimulation vs. Under stimulation:</strong> Look at the walls. Are they overcrowded with colorful materials that distract the children, or do they offer balanced, meaningful instructional support? Write your thoughts.<br>
+          <textarea class="autosave" data-key="u2-stim" placeholder="Your analysis..."></textarea></li>
+      </ol>
+
+      <h3>D. PORTFOLIO REFLECTION PAPER PROMPT</h3>
+      <div class="portfolio-item">
+        <strong>Reflections on the Learning Environment of Key Stage 1 Learners</strong>
+        <p><strong>My Observations:</strong> [Describe the classroom setup you saw. Explicitly mention the layout of the tables, the theme of the bulletin boards, and the specific child-centric facilities available.]</p>
+        <textarea class="autosave" data-key="u2-portfolio-obs" placeholder="Describe what you observed..."></textarea>
+        <p><strong>Theoretical Link:</strong> Identify the theory.</p>
+        <textarea class="autosave" data-key="u2-portfolio-theory" placeholder="Link to theory..."></textarea>
+        <p><strong>My Future Teaching Blueprint:</strong> As a future early childhood teacher, I will design my classroom layout to ....</p>
+        <textarea class="autosave" data-key="u2-portfolio-blueprint" placeholder="Your blueprint..."></textarea>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section id="unit3">
+      <h2 class="unit-title">UNIT 3: Learner’s Characteristics & Development</h2>
+
+      <div class="objectives">
+        <strong>I. Objective:</strong> Observe diverse learners across different developmental stages (cognitive, social, emotional, and physical).<br>
+        <strong>II. Observation Focus:</strong> Watch a specific learner in class. How do they interact with peers and the teacher? Do they exhibit any unique learning needs or behaviors?<br>
+        <strong>III. Reflection:</strong> How does the teacher cater to these diverse developmental needs in a single classroom?
+      </div>
+
+      <h3>A. SUBJECT PROFILE & TARGET LEARNER TRACKING</h3>
+      <p>TASK 1: Select one specific student in the classroom to observe quietly throughout the lesson. Do not interrupt them. Record your observations in this tracking sheet:</p>
+      <p><strong>Pseudonym of Learner:</strong> <input type="text" class="autosave" data-key="u3-pseudo" placeholder="e.g., Student A" style="max-width:250px; display:inline-block;"></p>
+      <p><strong>Grade Level / Age:</strong> <input type="text" class="autosave" data-key="u3-grade" placeholder="e.g., Kinder / 5 years" style="max-width:250px; display:inline-block;"></p>
+      <p><strong>Gender:</strong> <input type="text" class="autosave" data-key="u3-gender" placeholder="" style="max-width:150px; display:inline-block;"></p>
+
+      <h4>Developmental Domain Checklist</h4>
+      <table class="checklist">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>What to Look For</th>
+            <th>Specific Behaviors Observed (Evidence)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Physical</td>
+            <td>Fine motor skills (handling pencils/scissors) and gross motor skills (sitting upright, restless moving, fidgeting).</td>
+            <td><textarea class="autosave" data-key="u3-phys" placeholder="Evidence..."></textarea></td>
+          </tr>
+          <tr>
+            <td>Cognitive</td>
+            <td>Attention span length, ability to follow directions, problem-solving skills, and hand-raising to answer questions.</td>
+            <td><textarea class="autosave" data-key="u3-cog" placeholder="Evidence..."></textarea></td>
+          </tr>
+          <tr>
+            <td>Social</td>
+            <td>Sharing materials, taking turns, talking with seatmates, or playing alone vs. playing in groups.</td>
+            <td><textarea class="autosave" data-key="u3-soc" placeholder="Evidence..."></textarea></td>
+          </tr>
+          <tr>
+            <td>Emotional</td>
+            <td>Reactions to mistakes (frustration, crying, or trying again), mood shifts, and dependence on teacher reassurance.</td>
+            <td><textarea class="autosave" data-key="u3-emo" placeholder="Evidence..."></textarea></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>B. INTERACTION ANALYSIS MATRIX</h3>
+      <p>Document how your target learner communicates and builds relationships within the classroom ecosystem.</p>
+      <ul>
+        <li><strong>Interaction with the Teacher:</strong> Does the student ask for help? Do they follow or ignore verbal commands? Do they look at the teacher when spoken to?<br>
+          <textarea class="autosave" data-key="u3-int-teacher"></textarea></li>
+        <li><strong>Interaction with Peers:</strong> Do they initiate conversations? Are they cooperative in group work, or do they dominate/withdraw?<br>
+          <textarea class="autosave" data-key="u3-int-peers"></textarea></li>
+        <li><strong>Unique Needs / Tendencies:</strong> Does the learner require frequent brain breaks? Do they need visual prompts, or do they display advanced skills (finishing work ahead of everyone else)?<br>
+          <textarea class="autosave" data-key="u3-unique"></textarea></li>
+      </ul>
+
+      <h3>C. Teacher Differentiation Audit</h3>
+      <ol>
+        <li><strong>For Physically Restless Learners:</strong> Did the teacher use action songs, stretching, or hands-on activities to let kids move?<br>
+          <textarea class="autosave" data-key="u3-diff-restless"></textarea></li>
+        <li><strong>For Slower/Faster Cognitive Learners:</strong> Did the teacher provide simplified worksheets for struggling students or extension tasks for fast finishers?<br>
+          <textarea class="autosave" data-key="u3-diff-cog"></textarea></li>
+        <li><strong>For Emotionally Sensitive Learners:</strong> How did the teacher comfort a frustrated or shy student? Did they use positive words or private encouragement?<br>
+          <textarea class="autosave" data-key="u3-diff-emo"></textarea></li>
+      </ol>
+
+      <h3>D. Analytical Guide Questions</h3>
+      <ol>
+        <li><strong>Jean Piaget’s Developmental Stages:</strong> Is the target learner showing Preoperational traits (egocentric, needs concrete objects) or Concrete Operational traits (logical thinking, sees others' viewpoints)? Explain.<br>
+          <textarea class="autosave" data-key="u3-piaget"></textarea></li>
+        <li><strong>Lev Vygotsky’s Zone of Proximal Development (ZPD):</strong> How does the teacher provide scaffolding (clues, hints, visual guides) to help the target learner accomplish a difficult task?<br>
+          <textarea class="autosave" data-key="u3-vygotsky"></textarea></li>
+        <li><strong>Urie Bronfenbrenner’s Ecological Systems:</strong> How do the child's home life hints (mentioned in class) or immediate school peer relationships affect their classroom behavior?<br>
+          <textarea class="autosave" data-key="u3-bronfen"></textarea></li>
+      </ol>
+
+      <h3>E. PORTFOLIO REFLECTION PAPER PROMPT</h3>
+      <div class="portfolio-item">
+        <strong>Reflections on the Learning Environment of Key Stage 1 Learners</strong>
+        <p><strong>My Observations:</strong></p>
+        <textarea class="autosave" data-key="u3-port-obs"></textarea>
+        <p><strong>Theoretical Link:</strong></p>
+        <textarea class="autosave" data-key="u3-port-theory"></textarea>
+        <p><strong>My Future Teaching Blueprint:</strong> As a future early childhood teacher, I will design my classroom layout to ....</p>
+        <textarea class="autosave" data-key="u3-port-blue"></textarea>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section id="unit4">
+      <h2 class="unit-title">UNIT 4: Classroom Management and Routines</h2>
+
+      <div class="objectives">
+        <strong>I. Objective:</strong> Identify the rules and procedures that ensure a smooth flow of a lesson.<br>
+        <strong>II. Observation Focus:</strong> Observe how the teacher manages discipline, handles transitions, and distributes materials.<br>
+        <strong>III. Reflection:</strong> What specific rules, rewards, or consequences are effective in keeping students on task?
+      </div>
+
+      <h3>A. ROUTINE AND TRANSITION TIMELINE</h3>
+      <p>Task 1: Key Stage 1 learners have short attention spans and can lose focus during gaps in instruction. Track how the teacher moves students between activities using this log:</p>
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Lesson Phase</th>
+            <th>What the Teacher Does / Says (Signal)</th>
+            <th>What the Students Do (Response)</th>
+            <th>Total Time Taken</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Entry / Start of Class</td>
+            <td><textarea class="autosave" data-key="u4-entry-t" placeholder="E.g., Plays a morning song; claps a rhythm."></textarea></td>
+            <td><textarea class="autosave" data-key="u4-entry-s" placeholder="E.g., Find their seats, keep quiet, and clap back."></textarea></td>
+            <td><input type="text" class="autosave" data-key="u4-entry-time" placeholder="e.g., 3 min"></td>
+          </tr>
+          <tr>
+            <td>Material Distribution</td>
+            <td><textarea class="autosave" data-key="u4-mat-t"></textarea></td>
+            <td><textarea class="autosave" data-key="u4-mat-s"></textarea></td>
+            <td><input type="text" class="autosave" data-key="u4-mat-time"></td>
+          </tr>
+          <tr>
+            <td>Shifting Activities</td>
+            <td><textarea class="autosave" data-key="u4-shift-t"></textarea></td>
+            <td><textarea class="autosave" data-key="u4-shift-s"></textarea></td>
+            <td><input type="text" class="autosave" data-key="u4-shift-time"></td>
+          </tr>
+          <tr>
+            <td>Material Collection</td>
+            <td><textarea class="autosave" data-key="u4-coll-t"></textarea></td>
+            <td><textarea class="autosave" data-key="u4-coll-s"></textarea></td>
+            <td><input type="text" class="autosave" data-key="u4-coll-time"></td>
+          </tr>
+          <tr>
+            <td>Dismissal / Pack Up</td>
+            <td><textarea class="autosave" data-key="u4-dism-t"></textarea></td>
+            <td><textarea class="autosave" data-key="u4-dism-s"></textarea></td>
+            <td><input type="text" class="autosave" data-key="u4-dism-time"></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Others (pls. specify): <textarea class="autosave" data-key="u4-others" placeholder="Additional routines you observed..."></textarea></p>
+
+      <h3>B. DISCIPLINE AND REINFORCEMENT MATRIX</h3>
+      <ul>
+        <li><strong>Visual Rules:</strong> Are classroom rules posted using clear, simple words paired with pictures/emojis? Rules are posted but not in the developmentally appropriate height (e.g., too high).<br>
+          <textarea class="autosave" data-key="u4-rules"></textarea></li>
+        <li><strong>Positive Reinforcement:</strong> Does the teacher use verbal praise, stamp cards, star charts, or token economies?<br>
+          <textarea class="autosave" data-key="u4-positive"></textarea></li>
+        <li><strong>Preventative Discipline:</strong> Does the teacher use proximity control (walking near a talking child) or non-verbal cues (finger on lips) to stop misbehavior?<br>
+          <textarea class="autosave" data-key="u4-prevent"></textarea></li>
+        <li><strong>Handling Disruptions:</strong> What happens when a child breaks a rule? How does the teacher redirect them?<br>
+          <textarea class="autosave" data-key="u4-disrupt"></textarea></li>
+      </ul>
+
+      <h3>C. ANALYTICAL GUIDE QUESTIONS</h3>
+      <ol>
+        <li><strong>B.F. Skinner’s Operant Conditioning:</strong> How effective are the teacher’s rewards (stars, praise) in encouraging good behavior? Do praise and rewards cause students to repeat those positive behaviors?<br>
+          <textarea class="autosave" data-key="u4-skinner"></textarea></li>
+        <li><strong>Jacob Kounin’s “Withitness”:</strong> How does the teacher demonstrate awareness of the entire room? Can they spot a distraction before it turns into a major disruption?<br>
+          <textarea class="autosave" data-key="u4-kounin"></textarea></li>
+        <li><strong>Clarity of Procedures:</strong> Did transitions feel chaotic or smooth? If a transition failed, was it due to vague instructions or a lack of an established routine?<br>
+          <textarea class="autosave" data-key="u4-clarity"></textarea></li>
+      </ol>
+
+      <h3>D. PORTFOLIO REFLECTION PAPER PROMPT</h3>
+      <div class="portfolio-item">
+        <strong>Reflections on the Learning Environment of Key Stage 1 Learners</strong>
+        <p><strong>My Observations:</strong></p>
+        <textarea class="autosave" data-key="u4-port-obs"></textarea>
+        <p><strong>Theoretical Link:</strong></p>
+        <textarea class="autosave" data-key="u4-port-theory"></textarea>
+        <p><strong>My Future Teaching Blueprint:</strong> As a future early childhood teacher, I will design my classroom layout to ....</p>
+        <textarea class="autosave" data-key="u4-port-blue"></textarea>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section id="unit5">
+      <h2 class="unit-title">UNIT 5: Teacher’s Pedagogical Approaches</h2>
+
+      <div class="objectives">
+        <strong>I. Objective:</strong> Analyze the methods and strategies used to deliver the lesson.<br>
+        <strong>II. Observation Focus:</strong> Take note of the instructional materials (visual aids, technology) being used. How does the teacher engage the students at the start of the lesson?<br>
+        <strong>III. Reflection:</strong> Were the learning objectives achieved by the end of the period?
+      </div>
+
+      <h3>A. LESSON DELIVERY LOG</h3>
+      <p>Task 1: Track the structure and flow of the lesson. Note how the teacher introduces, develops, and wraps up the topic using the table below:</p>
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Lesson Stage</th>
+            <th>Teacher's Instructional Methods</th>
+            <th>Materials Used</th>
+            <th>Student Engagement Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Introduction (Motivation / Drill)</td>
+            <td><textarea class="autosave" data-key="u5-intro-m" placeholder="E.g., Sang an action song about numbers."></textarea></td>
+            <td><textarea class="autosave" data-key="u5-intro-mat" placeholder="E.g., Bluetooth speaker, big colorful flashcards."></textarea></td>
+            <td><select class="autosave" data-key="u5-intro-eng"><option value="">Select...</option><option>High</option><option>Moderate</option><option>Low</option></select></td>
+          </tr>
+          <tr>
+            <td>Presentation (Core Lesson Delivery)</td>
+            <td><textarea class="autosave" data-key="u5-pres-m"></textarea></td>
+            <td><textarea class="autosave" data-key="u5-pres-mat"></textarea></td>
+            <td><select class="autosave" data-key="u5-pres-eng"><option value="">Select...</option><option>High</option><option>Moderate</option><option>Low</option></select></td>
+          </tr>
+          <tr>
+            <td>Guided Practice (Group Activity)</td>
+            <td><textarea class="autosave" data-key="u5-guid-m"></textarea></td>
+            <td><textarea class="autosave" data-key="u5-guid-mat"></textarea></td>
+            <td><select class="autosave" data-key="u5-guid-eng"><option value="">Select...</option><option>High</option><option>Moderate</option><option>Low</option></select></td>
+          </tr>
+          <tr>
+            <td>Independent Practice (Evaluation)</td>
+            <td><textarea class="autosave" data-key="u5-ind-m"></textarea></td>
+            <td><textarea class="autosave" data-key="u5-ind-mat"></textarea></td>
+            <td><select class="autosave" data-key="u5-ind-eng"><option value="">Select...</option><option>High</option><option>Moderate</option><option>Low</option></select></td>
+          </tr>
+          <tr>
+            <td>Wrap-up (Generalization / Homework)</td>
+            <td><textarea class="autosave" data-key="u5-wrap-m"></textarea></td>
+            <td><textarea class="autosave" data-key="u5-wrap-mat"></textarea></td>
+            <td><select class="autosave" data-key="u5-wrap-eng"><option value="">Select...</option><option>High</option><option>Moderate</option><option>Low</option></select></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>B. INSTRUCTIONAL MATERIALS EVALUATION MATRIX</h3>
+      <ul>
+        <li><strong>Concreteness:</strong> Did the teacher use abstract symbols (just numbers/letters) or concrete objects (realia/manipulatives) that kids can touch? Explain.<br>
+          <textarea class="autosave" data-key="u5-concrete"></textarea></li>
+        <li><strong>Text and Font Size:</strong> Were words on the board or flashcards large, bold, and easy to read from the back row? Describe.<br>
+          <textarea class="autosave" data-key="u5-font"></textarea></li>
+        <li><strong>Visual Appeal:</strong> Were the colors bright and attractive without being messy or overly cluttered? Explain.<br>
+          <textarea class="autosave" data-key="u5-visual"></textarea></li>
+        <li><strong>Safety:</strong> Were the materials safe for 5-to-9-year-olds to pass around? (No sharp edges, non-toxic materials). Describe.<br>
+          <textarea class="autosave" data-key="u5-safety"></textarea></li>
+        <li><strong>Technology Integration:</strong> If multimedia was used (TV, projector, videos), did it enhance learning or just act as a distraction?<br>
+          <textarea class="autosave" data-key="u5-tech"></textarea></li>
+      </ul>
+
+      <h3>C. ANALYTICAL GUIDE QUESTIONS</h3>
+      <ol>
+        <li><strong>Jerome Bruner’s Three Modes of Representation:</strong> Did the lesson move smoothly from Enactive (hands-on objects) to Iconic (pictures and images) to Symbolic (letters and numbers)? Explain.<br>
+          <textarea class="autosave" data-key="u5-bruner"></textarea></li>
+        <li><strong>Direct Instruction (Gagne’s Events of Instruction):</strong> How effectively did the teacher secure attention, state the objectives, and guide the young learners step-by-step? Please describe.<br>
+          <textarea class="autosave" data-key="u5-gagne"></textarea></li>
+        <li><strong>Active Learning vs. Passive Listening:</strong> Did the pedagogical approach require the Key Stage 1 students to sit and listen for more than 15 minutes, or were they actively speaking, moving, and doing? Explain.<br>
+          <textarea class="autosave" data-key="u5-active"></textarea></li>
+      </ol>
+
+      <h3>D. PORTFOLIO REFLECTION PAPER PROMPT</h3>
+      <div class="portfolio-item">
+        <strong>Reflections on the Pedagogical Approaches and Materials for Key Stage 1 Learners</strong>
+        <p><strong>My Observations:</strong></p>
+        <textarea class="autosave" data-key="u5-port-obs"></textarea>
+        <p><strong>Theoretical Link:</strong></p>
+        <textarea class="autosave" data-key="u5-port-theory"></textarea>
+        <p>As a future primary school educator, I will shape my instructional methods using these core strategies:</p>
+        <textarea class="autosave" data-key="u5-port-strat"></textarea>
+      </div>
+
+      <h3>JOURNAL NOTEBOOK ENTRY</h3>
+      <p><em>(This will be submitted every Friday)</em></p>
+      <p><strong>Focus:</strong> The Teacher’s Pedagogical Approaches and Materials in Key Stage 1</p>
+      <p><strong>Date of Observation:</strong> <input type="date" class="autosave" data-key="u5-journal-date" style="max-width:200px; display:inline-block;"></p>
+      <p><strong>Grade Level Observed:</strong> <input type="text" class="autosave" data-key="u5-journal-grade" style="max-width:200px; display:inline-block;"></p>
+      <p><strong>I. The Observation Context (What I Saw)</strong></p>
+      <textarea class="autosave" data-key="u5-j1"></textarea>
+      <p><strong>II. The Critical Analysis (What It Means)</strong></p>
+      <textarea class="autosave" data-key="u5-j2"></textarea>
+      <p><strong>III. Theoretical Grounding (The "Why")</strong></p>
+      <textarea class="autosave" data-key="u5-j3"></textarea>
+      <p><strong>IV. Future Teaching Blueprint (What I Will Do)</strong></p>
+      <p>Action 1: <input type="text" class="autosave" data-key="u5-a1"></p>
+      <p>Action 2: <input type="text" class="autosave" data-key="u5-a2"></p>
+      <p>Action 3: <input type="text" class="autosave" data-key="u5-a3"></p>
+
+      <h4>Tips for Your Journal Entry</h4>
+      <ul>
+        <li><strong>Keep it honest:</strong> If the classroom was hot, crowded, or lacked child-sized toilets, write it down! Documenting how a poor environment hinders learning is just as valuable for your portfolio.</li>
+        <li><strong>Use active verbs:</strong> Instead of saying "The teacher had a nice room," say "The teacher strategically utilized low-level bulletin boards to display student artwork, boosting learner morale."</li>
+      </ul>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section id="unit6">
+      <h2 class="unit-title">UNIT 6: Assessment Practices</h2>
+
+      <div class="objectives">
+        <strong>I. Objective:</strong> Determine how a teacher's choice and alignment of classroom assessment tools impact student learning and academic integrity.<br>
+        <strong>II. Observation Focus:</strong> Examine the active lessons, daily quizzes, project rubrics, and portfolio requirements of your assigned class. Check if the testing formats are varied, ongoing, and perfectly matched to the learning objectives.<br>
+        <strong>III. Reflection:</strong> How do the chosen assessment methods (traditional vs. non-traditional) either promote genuine student mastery or hinder authentic learning?
+      </div>
+
+      <h3>A. LESSON DELIVERY LOG</h3>
+      <p>TASK 1: Track the chronological flow of the observed class session. Document how the teacher transitions between instruction and different types of assessment checks.</p>
+      <p><strong>Activity for Learners: "The Assessment Stopwatch."</strong> While observing, students will timestamp the exact moments the teacher switches from lecturing to checking for understanding, identifying whether the flow favors raw information delivery or active student verification. Use the matrix below.</p>
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Time / Duration</th>
+            <th>Teacher Activity & Topic Taught</th>
+            <th>Student Response & Engagement</th>
+            <th>Assessment Strategy Observed (Formative / Summative / None)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" class="autosave" data-key="u6-t1" placeholder="e.g., 9:00-9:15 AM"></td>
+            <td><textarea class="autosave" data-key="u6-act1" placeholder="E.g., Lectured on structural elements of a short story."></textarea></td>
+            <td><textarea class="autosave" data-key="u6-res1" placeholder="E.g., Listened and took notes in notebooks."></textarea></td>
+            <td><input type="text" class="autosave" data-key="u6-ass1" placeholder="None / Formative / Summative"></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="autosave" data-key="u6-t2"></td>
+            <td><textarea class="autosave" data-key="u6-act2"></textarea></td>
+            <td><textarea class="autosave" data-key="u6-res2"></textarea></td>
+            <td><input type="text" class="autosave" data-key="u6-ass2"></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="autosave" data-key="u6-t3"></td>
+            <td><textarea class="autosave" data-key="u6-act3"></textarea></td>
+            <td><textarea class="autosave" data-key="u6-res3"></textarea></td>
+            <td><input type="text" class="autosave" data-key="u6-ass3"></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="autosave" data-key="u6-t4"></td>
+            <td><textarea class="autosave" data-key="u6-act4"></textarea></td>
+            <td><textarea class="autosave" data-key="u6-res4"></textarea></td>
+            <td><input type="text" class="autosave" data-key="u6-ass4"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>B. ANALYTICAL GUIDE QUESTIONS</h3>
+      <p><strong>Activity for Learners: "The Theoretical Debrief."</strong> Review the data from your Lesson Delivery Log and Evaluation Matrix to write critical, theory-grounded answers to the following analytical prompts.</p>
+      <ol>
+        <li><strong>Constructive Alignment (John Biggs):</strong> Look closely at the teacher’s stated Intended Learning Outcome (ILO) for the day. Did the cognitive verb of the objective (e.g., “Design an experiment”) match the exact cognitive demand of the assessment task (e.g., a practical lab report), or did it misalign into a lower cognitive domain (e.g., a multiple-choice definition test)?<br>
+          <textarea class="autosave" data-key="u6-biggs"></textarea></li>
+        <li><strong>Formative vs. Summative Balance:</strong> In early childhood, heavy reliance on high-stakes written tests can cause severe anxiety, melting downs, or a feeling of failure in young learners. Does the assessment system focus heavily on continuous, low-stakes formative progress (e.g., observing developmental milestones during play, anecdotal notes, checklists)? Or is it dangerously over-reliant on formal, stressful paper-and-pencil tests that are developmentally inappropriate for young children?<br>
+          <textarea class="autosave" data-key="u6-formative"></textarea></li>
+        <li><strong>Dynamic Assessment & The Zone of Proximal Development (Lev Vygotsky):</strong> Observe how the teacher interacts with a child who is struggling during an assessment task or classroom activity. Vygotsky’s Dynamic Assessment measures what a child can do with guidance, rather than just what they can do completely alone. Identify a specific moment from your log where a child struggled. Did the teacher act as a “More Knowledgeable Other” (MKO) by providing responsive scaffolding (hints, clues, or physical prompts) to assess the child’s Zone of Proximal Development (ZPD)? Or did they immediately mark the task as incorrect without offering intervention?<br>
+          <textarea class="autosave" data-key="u6-dynamic"></textarea></li>
+        <li><strong>Visible Listening & The Hundred Languages (Reggio Emilia Approach):</strong> The Reggio Emilia philosophy states that children have “a hundred languages” to express their thoughts (drawing, sculpting, speaking, dramatic play, etc.), and that assessment should be an act of qualitative documentation rather than a quantitative grade. Look at the classroom walls, bulletin boards, or digital learning portfolios. Does the assessment documentation show the children’s active voices, unique thought processes, and diverse modes of expression (e.g., photo logs with direct child quotes, varied project styles)? Or does it display identical, uniform worksheets that favor only one way of demonstrating intelligence?<br>
+          <textarea class="autosave" data-key="u6-reggio"></textarea></li>
+      </ol>
+
+      <h3>D. PORTFOLIO REFLECTION PAPER PROMPT</h3>
+      <div class="portfolio-item">
+        <strong>Reflections on the Assessment Practices you have observed</strong>
+        <p><strong>My Observations:</strong></p>
+        <textarea class="autosave" data-key="u6-port-obs"></textarea>
+        <p><strong>Theoretical Link:</strong></p>
+        <textarea class="autosave" data-key="u6-port-theory"></textarea>
+        <p>As a future primary school educator, I will shape my instructional methods using these core strategies:</p>
+        <textarea class="autosave" data-key="u6-port-strat"></textarea>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <h2 class="unit-title">📁 My Portfolio & Progress</h2>
+      <p>All your filled reflections and notes are automatically saved. Use the buttons below to review or export.</p>
+      <div id="portfolio-summary"></div>
+      <div style="margin-top:1.5rem;">
+        <button class="btn" onclick="exportData()">Download My Data (JSON)</button>
+        <button class="btn btn-gold" onclick="showSection('home')">Back to Home</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Date Note Modal -->
+  <div class="note-modal" id="note-modal">
+    <div class="modal-content">
+      <h3 id="modal-date-title">Note for Date</h3>
+      <textarea id="modal-note" placeholder="Add a note or reminder for this date..."></textarea>
+      <label style="display:flex; align-items:center; gap:0.5rem; margin:0.8rem 0; font-weight:500;">
+        <input type="checkbox" id="modal-highlight"> Highlight this date
+      </label>
+      <div style="margin-top:1rem; text-align:right;">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn" onclick="saveNote()">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    West Visayas State University • College of Education • Bachelor of Early Childhood Education<br>
+    Field Study 1 and 2 C • 2026–2027 • Interactive Workbook<br>
+    Progress is saved locally in your browser. Clear data or switch browsers/devices will reset it.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -17,6 +17,39 @@ function saveData(data) {
 
 let data = loadData();
 
+// Load official answers from answers.json (for public viewing on Netlify)
+async function loadOfficialAnswers() {
+  try {
+    const res = await fetch('./answers.json');
+    if (res.ok) {
+      const official = await res.json();
+      data = { ...data, ...official };
+      saveData(data); // keep local copy
+      // Re-populate form fields
+      document.querySelectorAll('.autosave').forEach(el => {
+        const key = el.dataset.key;
+        if (data[key] !== undefined) el.value = data[key];
+      });
+      document.querySelectorAll('.yesno-cell').forEach(cell => {
+        const key = cell.dataset.key;
+        cell.innerHTML = createYesNo(key);
+        cell.querySelectorAll('input').forEach(radio => {
+          radio.addEventListener('change', () => {
+            data[key] = radio.value;
+            saveData(data);
+            updateProgress();
+            renderSubmittedAnswers();
+          });
+        });
+      });
+      updateProgress();
+      renderSubmittedAnswers();
+    }
+  } catch (e) {
+    // answers.json not present or failed — ignore
+  }
+}
+
 // Navigation
 function showSection(id) {
   document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
@@ -25,6 +58,7 @@ function showSection(id) {
   document.querySelector(`.nav-btn[data-section="${id}"]`).classList.add('active');
   if (id === 'portfolio') renderPortfolioSummary();
   if (id === 'calendar') renderCalendar();
+  if (id.startsWith('unit')) renderSubmittedAnswers(id);
   window.scrollTo(0, 0);
 }
 
@@ -47,6 +81,7 @@ document.querySelectorAll('.autosave').forEach(el => {
       setTimeout(() => status.classList.remove('show'), 1200);
     }
     updateProgress();
+    renderSubmittedAnswers();
   });
 });
 
@@ -69,6 +104,7 @@ document.querySelectorAll('.yesno-cell').forEach(cell => {
       data[key] = radio.value;
       saveData(data);
       updateProgress();
+      renderSubmittedAnswers();
     });
   });
 });
@@ -222,7 +258,52 @@ function clearAllData() {
   }
 }
 
+// Render readable Submitted Answers for a unit (or all)
+function renderSubmittedAnswers(unitId) {
+  const units = unitId ? [unitId] : ['unit1','unit2','unit3','unit4','unit5','unit6'];
+  units.forEach(uid => {
+    const container = document.getElementById('answers-' + uid);
+    if (!container) return;
+    const section = document.getElementById(uid);
+    if (!section) return;
+
+    const fields = section.querySelectorAll('.autosave, .yesno-cell');
+    let html = '<h3>Submitted Answers</h3>';
+    let hasAny = false;
+
+    fields.forEach(el => {
+      const key = el.dataset.key;
+      if (!key || !data[key] || String(data[key]).trim() === '') return;
+      hasAny = true;
+
+      // Find a nearby label
+      let label = key;
+      const parent = el.closest('li, tr, p, div');
+      if (parent) {
+        const strong = parent.querySelector('strong');
+        if (strong) label = strong.textContent.replace(/:$/, '').trim();
+        else {
+          const td = el.closest('td');
+          if (td && td.previousElementSibling) {
+            label = td.previousElementSibling.textContent.trim() || label;
+          }
+        }
+      }
+
+      const value = String(data[key]).replace(/</g, '<').replace(/>/g, '>');
+      html += `<div class="answer-card"><strong>${label}</strong><p>${value}</p></div>`;
+    });
+
+    if (!hasAny) {
+      html += '<p class="answer-empty">No answers submitted yet for this unit.</p>';
+    }
+    container.innerHTML = html;
+  });
+}
+
 // Init
 updateProgress();
-// Pre-render calendar if needed later
+loadOfficialAnswers().then(() => {
+  renderSubmittedAnswers();
+});
 console.log('WVSU Field Study Workbook loaded. Progress saved locally.');

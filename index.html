@@ -36,7 +36,7 @@
         <div class="progress-bar"><div class="progress-fill" id="overall-progress"></div></div>
         <p id="progress-text">Loading progress...</p>
         <div style="margin-top:1.5rem;">
-          <button class="btn" onclick="exportData()">Export All Data (JSON)</button>
+          <button class="btn" onclick="exportData()">Export All Data</button>
           <button class="btn btn-outline" onclick="clearAllData()">Clear All Saved Data</button>
         </div>
       </div>
@@ -62,6 +62,7 @@
     <!-- UNIT 1 -->
     <section id="unit1">
       <h2 class="unit-title">UNIT 1: Overview of Field Study 1</h2>
+      <div class="submitted-answers" id="answers-unit1"></div>
 
       <div class="objectives">
         <strong>Unit Objectives</strong><br>
@@ -142,6 +143,7 @@
     <!-- UNIT 2 -->
     <section id="unit2">
       <h2 class="unit-title">UNIT 2: THE SCHOOL ENVIRONMENT AND LEARNER</h2>
+      <div class="submitted-answers" id="answers-unit2"></div>
 
       <div class="objectives">
         <strong>I. Objective:</strong> Determine how the physical environment impacts student learning.<br>
@@ -246,6 +248,7 @@
     <!-- UNIT 3 -->
     <section id="unit3">
       <h2 class="unit-title">UNIT 3: Learner’s Characteristics & Development</h2>
+      <div class="submitted-answers" id="answers-unit3"></div>
 
       <div class="objectives">
         <strong>I. Objective:</strong> Observe diverse learners across different developmental stages (cognitive, social, emotional, and physical).<br>
@@ -338,6 +341,7 @@
     <!-- UNIT 4 -->
     <section id="unit4">
       <h2 class="unit-title">UNIT 4: Classroom Management and Routines</h2>
+      <div class="submitted-answers" id="answers-unit4"></div>
 
       <div class="objectives">
         <strong>I. Objective:</strong> Identify the rules and procedures that ensure a smooth flow of a lesson.<br>
@@ -428,6 +432,7 @@
     <!-- UNIT 5 -->
     <section id="unit5">
       <h2 class="unit-title">UNIT 5: Teacher’s Pedagogical Approaches</h2>
+      <div class="submitted-answers" id="answers-unit5"></div>
 
       <div class="objectives">
         <strong>I. Objective:</strong> Analyze the methods and strategies used to deliver the lesson.<br>
@@ -541,6 +546,7 @@
     <!-- UNIT 6 -->
     <section id="unit6">
       <h2 class="unit-title">UNIT 6: Assessment Practices</h2>
+      <div class="submitted-answers" id="answers-unit6"></div>
 
       <div class="objectives">
         <strong>I. Objective:</strong> Determine how a teacher's choice and alignment of classroom assessment tools impact student learning and academic integrity.<br>
@@ -619,7 +625,7 @@
       <p>All your filled reflections and notes are automatically saved. Use the buttons below to review or export.</p>
       <div id="portfolio-summary"></div>
       <div style="margin-top:1.5rem;">
-        <button class="btn" onclick="exportData()">Download My Data (JSON)</button>
+        <button class="btn" onclick="exportData()">Download My Data</button>
         <button class="btn btn-gold" onclick="showSection('home')">Back to Home</button>
       </div>
     </section>

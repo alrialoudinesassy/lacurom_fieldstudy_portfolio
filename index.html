@@ -11,6 +11,10 @@
     <h1>WEST VISAYAS STATE UNIVERSITY</h1>
     <h2>College of Education</h2>
     <div class="subtitle">Bachelor of Early Childhood Education<br>Field Study 1 and 2 C &nbsp;|&nbsp; 2026 to 2027</div>
+    <div class="header-controls">
+      <button class="btn-outline" id="theme-toggle" title="Toggle dark/light">🌙</button>
+      <button class="btn-outline" id="reading-toggle" title="Reading Mode">📖</button>
+    </div>
   </header>
 
   <nav>
@@ -41,6 +45,8 @@
         </div>
       </div>
 
+      <div id="dashboard" class="dashboard"></div>
+
       <h3>Quick Overview of Units</h3>
       <div class="objectives">
         <strong>Unit 1:</strong> Overview of Field Study 1 — Nature, guidelines, observation protocols, e-portfolio<br>
@@ -63,6 +69,11 @@
     <section id="unit1">
       <h2 class="unit-title">UNIT 1: Overview of Field Study 1</h2>
       <div class="submitted-answers" id="answers-unit1"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('unit1')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('unit1')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('unit1')">Share Unit</button>
+      </div>
 
       <div class="objectives">
         <strong>Unit Objectives</strong><br>
@@ -144,6 +155,11 @@
     <section id="unit2">
       <h2 class="unit-title">UNIT 2: THE SCHOOL ENVIRONMENT AND LEARNER</h2>
       <div class="submitted-answers" id="answers-unit2"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('unit2')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('unit2')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('unit2')">Share Unit</button>
+      </div>
 
       <div class="objectives">
         <strong>I. Objective:</strong> Determine how the physical environment impacts student learning.<br>
@@ -249,6 +265,11 @@
     <section id="unit3">
       <h2 class="unit-title">UNIT 3: Learner’s Characteristics & Development</h2>
       <div class="submitted-answers" id="answers-unit3"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('unit3')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('unit3')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('unit3')">Share Unit</button>
+      </div>
 
       <div class="objectives">
         <strong>I. Objective:</strong> Observe diverse learners across different developmental stages (cognitive, social, emotional, and physical).<br>
@@ -342,6 +363,11 @@
     <section id="unit4">
       <h2 class="unit-title">UNIT 4: Classroom Management and Routines</h2>
       <div class="submitted-answers" id="answers-unit4"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('unit4')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('unit4')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('unit4')">Share Unit</button>
+      </div>
 
       <div class="objectives">
         <strong>I. Objective:</strong> Identify the rules and procedures that ensure a smooth flow of a lesson.<br>
@@ -433,6 +459,11 @@
     <section id="unit5">
       <h2 class="unit-title">UNIT 5: Teacher’s Pedagogical Approaches</h2>
       <div class="submitted-answers" id="answers-unit5"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('unit5')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('unit5')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('unit5')">Share Unit</button>
+      </div>
 
       <div class="objectives">
         <strong>I. Objective:</strong> Analyze the methods and strategies used to deliver the lesson.<br>
@@ -547,6 +578,11 @@
     <section id="unit6">
       <h2 class="unit-title">UNIT 6: Assessment Practices</h2>
       <div class="submitted-answers" id="answers-unit6"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('unit6')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('unit6')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('unit6')">Share Unit</button>
+      </div>
 
       <div class="objectives">
         <strong>I. Objective:</strong> Determine how a teacher's choice and alignment of classroom assessment tools impact student learning and academic integrity.<br>
@@ -651,6 +687,23 @@
     Field Study 1 and 2 C • 2026–2027 • Interactive Workbook<br>
     Progress is saved locally in your browser. Clear data or switch browsers/devices will reset it.
   </footer>
+
+  <!-- Reveal overlay -->
+  <div id="reveal-overlay" class="reveal-overlay">
+    <div class="reveal-text">Alria’s Answers</div>
+  </div>
+
+  <!-- Floating progress -->
+  <div id="float-progress" class="float-progress">Viewed 0/6</div>
+
+  <!-- Confetti container -->
+  <div id="confetti-container" class="confetti-container"></div>
+
+  <!-- Netlify Form for notes (works on Netlify) -->
+  <form name="unit-notes" netlify hidden>
+    <input type="text" name="unit">
+    <textarea name="note"></textarea>
+  </form>
 
   <script src="app.js"></script>
 </body>

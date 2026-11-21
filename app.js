@@ -58,8 +58,14 @@ function showSection(id) {
   document.querySelector(`.nav-btn[data-section="${id}"]`).classList.add('active');
   if (id === 'portfolio') renderPortfolioSummary();
   if (id === 'calendar') renderCalendar();
-  if (id.startsWith('unit')) renderSubmittedAnswers(id);
+  if (id.startsWith('unit')) {
+    renderSubmittedAnswers(id);
+    showReveal();
+  }
+  if (id === 'home') renderDashboard();
+  updateFloatProgress();
   window.scrollTo(0, 0);
+  history.replaceState(null, '', '#' + id);
 }
 
 document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -291,7 +297,16 @@ function renderSubmittedAnswers(unitId) {
       }
 
       const value = String(data[key]).replace(/</g, '<').replace(/>/g, '>');
-      html += `<div class="answer-card"><strong>${label}</strong><p>${value}</p></div>`;
+      const reactions = getReactions(key);
+      html += `<div class="answer-card">
+        <strong>${label}</strong>
+        <p>${value}</p>
+        <div class="reactions">
+          <button class="reaction-btn ${reactions.insightful ? 'active' : ''}" onclick="react('${key}','insightful')">👍 Insightful</button>
+          <button class="reaction-btn ${reactions.good ? 'active' : ''}" onclick="react('${key}','good')">💡 Good point</button>
+          <button class="reaction-btn ${reactions.question ? 'active' : ''}" onclick="react('${key}','question')">❓ Question</button>
+        </div>
+      </div>`;
     });
 
     if (!hasAny) {
@@ -305,5 +320,152 @@ function renderSubmittedAnswers(unitId) {
 updateProgress();
 loadOfficialAnswers().then(() => {
   renderSubmittedAnswers();
+  renderDashboard();
+  updateFloatProgress();
+  // Support direct hash links
+  const hash = location.hash.slice(1);
+  if (hash && document.getElementById(hash)) showSection(hash);
 });
+
+// ===== New features =====
+
+const REVIEW_KEY = 'wvsu_fs_reviewed';
+function getReviewed() {
+  try { return JSON.parse(localStorage.getItem(REVIEW_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveReviewed(obj) { localStorage.setItem(REVIEW_KEY, JSON.stringify(obj)); }
+
+function markReviewed(unitId) {
+  const reviewed = getReviewed();
+  if (reviewed[unitId]) return;
+  reviewed[unitId] = true;
+  saveReviewed(reviewed);
+  launchConfetti();
+  updateFloatProgress();
+  renderDashboard();
+  // Update button text
+  const btn = document.querySelector(`#${unitId} .unit-actions button`);
+  if (btn) btn.textContent = 'Reviewed ✓';
+}
+
+function updateFloatProgress() {
+  const reviewed = getReviewed();
+  const count = Object.keys(reviewed).length;
+  const el = document.getElementById('float-progress');
+  if (el) el.textContent = `Viewed ${count}/6`;
+}
+
+function showReveal() {
+  const overlay = document.getElementById('reveal-overlay');
+  if (!overlay) return;
+  overlay.classList.remove('show');
+  void overlay.offsetWidth; // restart animation
+  overlay.classList.add('show');
+}
+
+function launchConfetti() {
+  const container = document.getElementById('confetti-container');
+  if (!container) return;
+  const colors = ['#0a4d8c', '#d4a017', '#1a6bb5', '#f0c75e', '#27ae60'];
+  for (let i = 0; i < 40; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), 4000);
+  }
+}
+
+// Reactions
+const REACTION_KEY = 'wvsu_fs_reactions';
+function getReactions(key) {
+  try {
+    const all = JSON.parse(localStorage.getItem(REACTION_KEY)) || {};
+    return all[key] || {};
+  } catch { return {}; }
+}
+function react(key, type) {
+  const all = JSON.parse(localStorage.getItem(REACTION_KEY) || '{}');
+  if (!all[key]) all[key] = {};
+  all[key][type] = !all[key][type];
+  localStorage.setItem(REACTION_KEY, JSON.stringify(all));
+  renderSubmittedAnswers();
+}
+
+// Theme
+document.getElementById('theme-toggle')?.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  localStorage.setItem('wvsu_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+  document.getElementById('theme-toggle').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+});
+if (localStorage.getItem('wvsu_theme') === 'dark') {
+  document.body.classList.add('dark');
+  const t = document.getElementById('theme-toggle');
+  if (t) t.textContent = '☀️';
+}
+
+// Reading mode
+document.getElementById('reading-toggle')?.addEventListener('click', () => {
+  document.body.classList.toggle('reading-mode');
+  const btn = document.getElementById('reading-toggle');
+  btn.textContent = document.body.classList.contains('reading-mode') ? '✕' : '📖';
+});
+
+// Copy unit answers
+function copyUnitAnswers(unitId) {
+  const section = document.getElementById(unitId);
+  if (!section) return;
+  let text = `=== ${unitId.toUpperCase()} ANSWERS ===\n\n`;
+  section.querySelectorAll('.answer-card').forEach(card => {
+    const label = card.querySelector('strong')?.textContent || '';
+    const value = card.querySelector('p')?.textContent || '';
+    text += `${label}\n${value}\n\n`;
+  });
+  navigator.clipboard.writeText(text).then(() => {
+    alert('Answers copied to clipboard!');
+  }).catch(() => alert('Copy failed — select and copy manually.'));
+}
+
+// Share unit
+function shareUnit(unitId) {
+  const url = location.origin + location.pathname + '#' + unitId;
+  navigator.clipboard.writeText(url).then(() => {
+    alert('Share link copied!\n' + url);
+  }).catch(() => alert('Link: ' + url));
+}
+
+// Dashboard
+function renderDashboard() {
+  const container = document.getElementById('dashboard');
+  if (!container) return;
+  const reviewed = getReviewed();
+  const reviewedCount = Object.keys(reviewed).length;
+  const answerKeys = Object.keys(data).filter(k => k.startsWith('u') && data[k] && String(data[k]).trim());
+  const totalAnswers = answerKeys.length;
+
+  // Simple keyword extraction
+  const text = answerKeys.map(k => data[k]).join(' ').toLowerCase();
+  const words = text.match(/\b[a-z]{5,}\b/g) || [];
+  const freq = {};
+  words.forEach(w => { if (!['there','their','about','would','could','should','which','these','those','other'].includes(w)) freq[w] = (freq[w]||0)+1; });
+  const top = Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([w])=>w);
+
+  let html = `
+    <div class="dash-card"><strong>${reviewedCount}/6</strong>Units Reviewed</div>
+    <div class="dash-card"><strong>${totalAnswers}</strong>Answers Filled</div>
+    <div class="dash-card">
+      <strong>Themes</strong>
+      <div class="keywords">${top.map(w => `<span class="keyword">${w}</span>`).join('') || '<span class="answer-empty">Fill answers to see themes</span>'}</div>
+    </div>
+  `;
+  if (reviewedCount === 6) {
+    html += `<div class="dash-card" style="grid-column:1/-1; background:#e8f8f0;"><strong>🎉 All units reviewed!</strong><p>You’ve completed the full journey through Alria’s Field Study answers.</p></div>`;
+  }
+  container.innerHTML = html;
+}
+
 console.log('WVSU Field Study Workbook loaded. Progress saved locally.');

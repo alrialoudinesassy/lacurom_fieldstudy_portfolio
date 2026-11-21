@@ -435,6 +435,186 @@ footer {
   margin-top: 2rem;
 }
 
+/* Header controls */
+.header-controls {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.header-controls button {
+  padding: 0.4rem 0.7rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+}
+
+/* Dark mode */
+body.dark {
+  --gray-bg: #1a1f2e;
+  --gray-card: #252b3b;
+  --gray-border: #3a4155;
+  --text: #e8eef5;
+  --text-light: #a0aec0;
+}
+body.dark header {
+  background: linear-gradient(135deg, #041e36, #0a3a6b);
+}
+body.dark nav { background: #252b3b; }
+body.dark .objectives, body.dark .focus, body.dark .reflection,
+body.dark .submitted-answers, body.dark .answer-card {
+  background: #2d3548;
+}
+
+/* Reading mode */
+body.reading-mode nav,
+body.reading-mode .unit-actions,
+body.reading-mode .header-controls,
+body.reading-mode footer,
+body.reading-mode .home-hero button,
+body.reading-mode textarea,
+body.reading-mode input,
+body.reading-mode select,
+body.reading-mode .yesno,
+body.reading-mode table {
+  display: none !important;
+}
+body.reading-mode main { max-width: 800px; }
+body.reading-mode section { box-shadow: none; border: none; }
+
+/* Reveal overlay */
+.reveal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 77, 140, 0.95);
+  color: white;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  pointer-events: none;
+}
+.reveal-overlay.show {
+  display: flex;
+  animation: revealFade 1.8s ease forwards;
+}
+.reveal-text {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  animation: revealText 1.8s ease;
+}
+@keyframes revealFade {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes revealText {
+  0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+  20% { transform: scale(1) translateY(0); opacity: 1; }
+  80% { transform: scale(1) translateY(0); opacity: 1; }
+  100% { transform: scale(1.05) translateY(-10px); opacity: 0; }
+}
+
+/* Floating progress */
+.float-progress {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--wvsu-blue);
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  z-index: 90;
+  transition: transform 0.2s;
+}
+.float-progress:hover { transform: scale(1.05); }
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 250;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  top: -10px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* Unit actions */
+.unit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0 1rem;
+}
+
+/* Reactions */
+.reactions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+.reaction-btn {
+  background: #f0f4f8;
+  border: 1px solid var(--gray-border);
+  border-radius: 20px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.reaction-btn:hover, .reaction-btn.active {
+  background: var(--wvsu-gold-light);
+  border-color: var(--wvsu-gold);
+}
+body.dark .reaction-btn { background: #3a4155; color: white; }
+
+/* Dashboard */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.dash-card {
+  background: white;
+  border: 1px solid var(--gray-border);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+body.dark .dash-card { background: #2d3548; }
+.dash-card strong { display: block; font-size: 1.6rem; color: var(--wvsu-blue); }
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+.keyword {
+  background: #e8f2fc;
+  color: var(--wvsu-blue-dark);
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+body.dark .keyword { background: #1a4a7a; color: #d0e4ff; }
+
 @media (max-width: 700px) {
   nav ul {
     flex-direction: column;
@@ -446,4 +626,7 @@ footer {
   header h1 { font-size: 1.3rem; }
   main { padding: 0 1rem 3rem; }
   section { padding: 1.2rem; }
+  .header-controls { position: static; justify-content: center; margin-top: 0.8rem; }
+  .reveal-text { font-size: 2rem; }
+  .float-progress { bottom: 1rem; right: 1rem; font-size: 0.75rem; }
 }

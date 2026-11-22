@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Field Study 2 | WVSU College of Education | BECE 2026–2027</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>WEST VISAYAS STATE UNIVERSITY</h1>
+    <h2>College of Education</h2>
+    <div class="subtitle">Bachelor of Early Childhood Education<br>Field Study 2 &nbsp;|&nbsp; 2026 to 2027</div>
+    <div class="header-controls">
+      <button class="btn-outline" id="theme-toggle" title="Toggle dark/light">🌙</button>
+      <button class="btn-outline" id="reading-toggle" title="Reading Mode">📖</button>
+    </div>
+  </header>
+
+  <nav>
+    <div class="fs-toggle">
+      <a href="fs1.html" class="toggle-btn">FS1</a>
+      <a href="fs2.html" class="toggle-btn active">FS2</a>
+    </div>
+    <ul id="nav-list">
+      <li><button class="nav-btn active" data-section="home">Home</button></li>
+      <li><button class="nav-btn" data-section="calendar">Calendar</button></li>
+      <li><button class="nav-btn" data-section="fs2-mod1">Module 1</button></li>
+      <li><button class="nav-btn" data-section="fs2-mod2">Module 2</button></li>
+      <li><button class="nav-btn" data-section="fs2-mod3">Module 3</button></li>
+      <li><button class="nav-btn" data-section="fs2-mod4">Module 4</button></li>
+      <li><button class="nav-btn" data-section="fs2-mod5">Module 5</button></li>
+      <li><button class="nav-btn" data-section="fs2-mod6">Module 6</button></li>
+      <li><button class="nav-btn" data-section="fs2-mod7">Module 7</button></li>
+      <li><button class="nav-btn" data-section="portfolio">My Portfolio</button></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="active">
+      <div class="home-hero">
+        <h2>Field Study 2 Workbook</h2>
+        <p>Interactive digital version of your FS 2 guide. Fill checklists, matrices, and reflections. Your progress is saved automatically in this browser.</p>
+        <div class="progress-bar"><div class="progress-fill" id="overall-progress"></div></div>
+        <p id="progress-text">Loading progress...</p>
+        <div style="margin-top:1.5rem;">
+          <button class="btn" onclick="exportData()">Export All Data</button>
+          <button class="btn btn-outline" onclick="clearAllData()">Clear All Saved Data</button>
+        </div>
+      </div>
+      <div id="dashboard" class="dashboard"></div>
+      <h3>Quick Overview of Modules</h3>
+      <div class="objectives">
+        <strong>Module 1:</strong> My Memorable Teacher and My Teaching Identity<br>
+        <strong>Module 2:</strong> Action Research Foundations<br>
+        <strong>Module 3:</strong> Planning for Teaching Assistance<br>
+        <strong>Module 4:</strong> Writing Learning and Lesson Plans<br>
+        <strong>Module 5:</strong> Delivering Lessons<br>
+        <strong>Module 6:</strong> Assessing Learning Outcomes<br>
+        <strong>Module 7:</strong> Grading, Reporting, and Initial Action Research Plan
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="calendar">
+      <h2 class="unit-title">📅 FS2 Calendar 2026–2027</h2>
+      <p>Click any date to add a note or toggle a highlight.</p>
+      <div id="calendar-container" class="calendar-grid"></div>
+    </section>
+
+    <section id="fs2-mod1" class="fs2-section">
+      <h2 class="unit-title">Module 1: My Memorable Teacher and My Teaching Identity</h2>
+      <div class="submitted-answers" id="answers-fs2-mod1"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('fs2-mod1')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('fs2-mod1')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('fs2-mod1')">Share Unit</button>
+      </div>
+      <div class="objectives">
+        <p><strong>Name of Resource Teacher:</strong> <input type="text" class="autosave" data-key="fs2-m1-rt" style="max-width:220px; display:inline-block;"></p>
+        <p><strong>School:</strong> <input type="text" class="autosave" data-key="fs2-m1-school" style="max-width:200px; display:inline-block;"> &nbsp; <strong>Grade Level:</strong> <input type="text" class="autosave" data-key="fs2-m1-grade" style="max-width:120px; display:inline-block;"></p>
+        <p><strong>Date Observed:</strong> <input type="date" class="autosave" data-key="fs2-m1-date" style="max-width:160px; display:inline-block;"> &nbsp; <strong>Signature of RT:</strong> <input type="text" class="autosave" data-key="fs2-m1-sig" style="max-width:160px; display:inline-block;"></p>
+      </div>
+      <div class="objectives">
+        <strong>Learning Outcome:</strong> The student reflects on a memorable teacher and identifies teaching behaviors that shape their own teaching identity.<br>
+        <strong>Time Allotment:</strong> 30–45 minutes
+      </div>
+      <h3>Instructions</h3>
+      <p>Recall one teacher who had a meaningful impact on you. Reflect on the teacher’s behavior, teaching style, and personal qualities. Answer the guide questions in complete sentences and write a short reflection paragraph.</p>
+      <h3>Guide Questions</h3>
+      <ol>
+        <li>Who is a teacher you remember well?<br><textarea class="autosave" data-key="fs2-m1-q1"></textarea></li>
+        <li>What made that teacher memorable?<br><textarea class="autosave" data-key="fs2-m1-q2"></textarea></li>
+        <li>What teaching behaviors helped you learn better?<br><textarea class="autosave" data-key="fs2-m1-q3"></textarea></li>
+        <li>What qualities of that teacher would you like to develop as a future teacher?<br><textarea class="autosave" data-key="fs2-m1-q4"></textarea></li>
+        <li>How does this teacher influence your own teaching identity?<br><textarea class="autosave" data-key="fs2-m1-q5"></textarea></li>
+      </ol>
+      <h3>Reflection Paragraph</h3>
+      <textarea class="autosave" data-key="fs2-m1-reflection" placeholder="Write your short reflection here..."></textarea>
+    </section>
+
+    <section id="fs2-mod2" class="fs2-section">
+      <h2 class="unit-title">Module 2: Action Research Foundations</h2>
+      <div class="submitted-answers" id="answers-fs2-mod2"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('fs2-mod2')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('fs2-mod2')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('fs2-mod2')">Share Unit</button>
+      </div>
+      <div class="objectives">
+        <p><strong>Name of Resource Teacher:</strong> <input type="text" class="autosave" data-key="fs2-m2-rt" style="max-width:220px; display:inline-block;"></p>
+        <p><strong>School:</strong> <input type="text" class="autosave" data-key="fs2-m2-school" style="max-width:200px; display:inline-block;"> &nbsp; <strong>Grade Level:</strong> <input type="text" class="autosave" data-key="fs2-m2-grade" style="max-width:120px; display:inline-block;"></p>
+        <p><strong>Date Observed:</strong> <input type="date" class="autosave" data-key="fs2-m2-date" style="max-width:160px; display:inline-block;"></p>
+      </div>
+      <div class="objectives">
+        <strong>Learning Outcome:</strong> By the end of this module, you will be able to identify classroom problems or dilemmas in your cooperating school and formulate a valid action research question.<br>
+        <strong>Duration:</strong> 1 Week (approx. 4–6 hours of field observation and seminar)
+      </div>
+      <h3>Guide Questions</h3>
+      <ul>
+        <li>What specific, recurring obstacle is hindering student learning or engagement in my assigned class?<br><textarea class="autosave" data-key="fs2-m2-q1"></textarea></li>
+        <li>Why is this problem happening, and what immediate, localized teacher intervention can potentially fix it?<br><textarea class="autosave" data-key="fs2-m2-q2"></textarea></li>
+        <li>Is this problem narrow enough to be addressed within the duration of my FS 2 placement?<br><textarea class="autosave" data-key="fs2-m2-q3"></textarea></li>
+      </ul>
+      <h3>Action Research Problem Statement</h3>
+      <textarea class="autosave" data-key="fs2-m2-problem" placeholder="Outline the observed problem, data/observations, and formal AR question..."></textarea>
+    </section>
+
+    <section id="fs2-mod3" class="fs2-section">
+      <h2 class="unit-title">Module 3: Planning for Teaching Assistance</h2>
+      <div class="submitted-answers" id="answers-fs2-mod3"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('fs2-mod3')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('fs2-mod3')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('fs2-mod3')">Share Unit</button>
+      </div>
+      <div class="objectives">
+        <p><strong>Name of Resource Teacher:</strong> <input type="text" class="autosave" data-key="fs2-m3-rt" style="max-width:220px; display:inline-block;"></p>
+        <p><strong>School:</strong> <input type="text" class="autosave" data-key="fs2-m3-school" style="max-width:200px; display:inline-block;"> &nbsp; <strong>Grade Level:</strong> <input type="text" class="autosave" data-key="fs2-m3-grade" style="max-width:120px; display:inline-block;"></p>
+      </div>
+      <h3>Teaching Assistance & Routine Checklist</h3>
+      <table class="matrix">
+        <thead>
+          <tr><th>Routine / Duty</th><th>Specific Tasks</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Morning/Entry Routine</td><td><textarea class="autosave" data-key="fs2-m3-r1-tasks"></textarea></td><td><input type="text" class="autosave" data-key="fs2-m3-r1-mon"></td><td><input type="text" class="autosave" data-key="fs2-m3-r1-tue"></td><td><input type="text" class="autosave" data-key="fs2-m3-r1-wed"></td><td><input type="text" class="autosave" data-key="fs2-m3-r1-thu"></td><td><input type="text" class="autosave" data-key="fs2-m3-r1-fri"></td></tr>
+          <tr><td>2. Attendance & Records</td><td><textarea class="autosave" data-key="fs2-m3-r2-tasks"></textarea></td><td><input type="text" class="autosave" data-key="fs2-m3-r2-mon"></td><td><input type="text" class="autosave" data-key="fs2-m3-r2-tue"></td><td><input type="text" class="autosave" data-key="fs2-m3-r2-wed"></td><td><input type="text" class="autosave" data-key="fs2-m3-r2-thu"></td><td><input type="text" class="autosave" data-key="fs2-m3-r2-fri"></td></tr>
+          <tr><td>3. Material Distribution</td><td><textarea class="autosave" data-key="fs2-m3-r3-tasks"></textarea></td><td><input type="text" class="autosave" data-key="fs2-m3-r3-mon"></td><td><input type="text" class="autosave" data-key="fs2-m3-r3-tue"></td><td><input type="text" class="autosave" data-key="fs2-m3-r3-wed"></td><td><input type="text" class="autosave" data-key="fs2-m3-r3-thu"></td><td><input type="text" class="autosave" data-key="fs2-m3-r3-fri"></td></tr>
+          <tr><td>4. Physical Environment</td><td><textarea class="autosave" data-key="fs2-m3-r4-tasks"></textarea></td><td><input type="text" class="autosave" data-key="fs2-m3-r4-mon"></td><td><input type="text" class="autosave" data-key="fs2-m3-r4-tue"></td><td><input type="text" class="autosave" data-key="fs2-m3-r4-wed"></td><td><input type="text" class="autosave" data-key="fs2-m3-r4-thu"></td><td><input type="text" class="autosave" data-key="fs2-m3-r4-fri"></td></tr>
+          <tr><td>5. Transition Management</td><td><textarea class="autosave" data-key="fs2-m3-r5-tasks"></textarea></td><td><input type="text" class="autosave" data-key="fs2-m3-r5-mon"></td><td><input type="text" class="autosave" data-key="fs2-m3-r5-tue"></td><td><input type="text" class="autosave" data-key="fs2-m3-r5-wed"></td><td><input type="text" class="autosave" data-key="fs2-m3-r5-thu"></td><td><input type="text" class="autosave" data-key="fs2-m3-r5-fri"></td></tr>
+          <tr><td>6. Dismissal Routine</td><td><textarea class="autosave" data-key="fs2-m3-r6-tasks"></textarea></td><td><input type="text" class="autosave" data-key="fs2-m3-r6-mon"></td><td><input type="text" class="autosave" data-key="fs2-m3-r6-tue"></td><td><input type="text" class="autosave" data-key="fs2-m3-r6-wed"></td><td><input type="text" class="autosave" data-key="fs2-m3-r6-thu"></td><td><input type="text" class="autosave" data-key="fs2-m3-r6-fri"></td></tr>
+        </tbody>
+      </table>
+      <h3>Reflection on Classroom Management</h3>
+      <textarea class="autosave" data-key="fs2-m3-reflection" placeholder="Based on your observations and assistance this week..."></textarea>
+    </section>
+
+    <section id="fs2-mod4" class="fs2-section">
+      <h2 class="unit-title">Module 4: Writing Learning and Lesson Plans</h2>
+      <div class="submitted-answers" id="answers-fs2-mod4"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('fs2-mod4')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('fs2-mod4')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('fs2-mod4')">Share Unit</button>
+      </div>
+      <div class="objectives">
+        <p><strong>Name of Resource Teacher:</strong> <input type="text" class="autosave" data-key="fs2-m4-rt" style="max-width:220px; display:inline-block;"></p>
+        <p><strong>School:</strong> <input type="text" class="autosave" data-key="fs2-m4-school" style="max-width:200px; display:inline-block;"> &nbsp; <strong>Grade Level:</strong> <input type="text" class="autosave" data-key="fs2-m4-grade" style="max-width:120px; display:inline-block;"></p>
+      </div>
+      <div class="objectives">
+        <strong>Learning Outcome:</strong> By the end of this module, you will be able to design a complete, developmentally appropriate lesson plan aligned with the standard curriculum (e.g., DepEd K to 12) and your Action Research focus.<br>
+        <strong>Duration:</strong> 2 Weeks (approx. 8–12 hours)
+      </div>
+      <h3>Guide Questions</h3>
+      <ul>
+        <li>Are my learning objectives completely aligned with the national curriculum standards and cognitive domains?<br><textarea class="autosave" data-key="fs2-m4-q1"></textarea></li>
+        <li>How does the sequence of my activities transition students smoothly from motivation to evaluation?<br><textarea class="autosave" data-key="fs2-m4-q2"></textarea></li>
+        <li>How does this specific plan accommodate diverse learners (e.g., varied reading speeds, learning styles)?<br><textarea class="autosave" data-key="fs2-m4-q3"></textarea></li>
+      </ul>
+      <h3>Lesson Plan Notes / Reflection</h3>
+      <textarea class="autosave" data-key="fs2-m4-notes"></textarea>
+    </section>
+
+    <section id="fs2-mod5" class="fs2-section">
+      <h2 class="unit-title">Module 5: Delivering Lessons</h2>
+      <div class="submitted-answers" id="answers-fs2-mod5"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('fs2-mod5')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('fs2-mod5')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('fs2-mod5')">Share Unit</button>
+      </div>
+      <div class="objectives">
+        <p><strong>Name of Resource Teacher:</strong> <input type="text" class="autosave" data-key="fs2-m5-rt" style="max-width:220px; display:inline-block;"></p>
+        <p><strong>School:</strong> <input type="text" class="autosave" data-key="fs2-m5-school" style="max-width:200px; display:inline-block;"> &nbsp; <strong>Grade Level:</strong> <input type="text" class="autosave" data-key="fs2-m5-grade" style="max-width:120px; display:inline-block;"></p>
+      </div>
+      <div class="objectives">
+        <strong>Learning Outcome:</strong> By the end of this module, you will be able to execute your approved lesson plan smoothly, demonstrating effective time management, communication skills, and real-time student engagement.<br>
+        <strong>Duration:</strong> 2 Weeks (approx. 8–12 hours of actual teaching and feedback)
+      </div>
+      <h3>Guide Questions</h3>
+      <ul>
+        <li>To what extent did the students achieve the lesson objectives during my delivery?<br><textarea class="autosave" data-key="fs2-m5-q1"></textarea></li>
+        <li>What unexpected classroom events occurred, and how effectively did I adapt my teaching on the spot?<br><textarea class="autosave" data-key="fs2-m5-q2"></textarea></li>
+        <li>How did the students respond to the specific instructional strategy or intervention I introduced?<br><textarea class="autosave" data-key="fs2-m5-q3"></textarea></li>
+      </ul>
+      <h3>Post-Lesson Reflection</h3>
+      <textarea class="autosave" data-key="fs2-m5-reflection"></textarea>
+    </section>
+
+    <section id="fs2-mod6" class="fs2-section">
+      <h2 class="unit-title">Module 6: Assessing Learning Outcomes</h2>
+      <div class="submitted-answers" id="answers-fs2-mod6"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('fs2-mod6')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('fs2-mod6')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('fs2-mod6')">Share Unit</button>
+      </div>
+      <div class="objectives">
+        <p><strong>Name of Resource Teacher:</strong> <input type="text" class="autosave" data-key="fs2-m6-rt" style="max-width:220px; display:inline-block;"></p>
+        <p><strong>School:</strong> <input type="text" class="autosave" data-key="fs2-m6-school" style="max-width:200px; display:inline-block;"> &nbsp; <strong>Grade Level:</strong> <input type="text" class="autosave" data-key="fs2-m6-grade" style="max-width:120px; display:inline-block;"></p>
+      </div>
+      <div class="objectives">
+        <strong>Learning Outcome:</strong> By the end of this module, you will be able to construct and analyze valid formative and summative assessment tools that accurately measure student mastery of learning objectives.<br>
+        <strong>Duration:</strong> 1 Week (approx. 4–6 hours)
+      </div>
+      <h3>Guide Questions</h3>
+      <ul>
+        <li>Does my assessment tool measure the exact cognitive level specified in my learning objectives, or is it just testing basic memorization?<br><textarea class="autosave" data-key="fs2-m6-q1"></textarea></li>
+        <li>What patterns emerge from the students' scores? Which specific concepts or questions did the majority of the class fail to master?<br><textarea class="autosave" data-key="fs2-m6-q2"></textarea></li>
+        <li>How will I use these assessment results to modify my next teaching steps?<br><textarea class="autosave" data-key="fs2-m6-q3"></textarea></li>
+      </ul>
+      <h3>Assessment Notes / Reflection</h3>
+      <textarea class="autosave" data-key="fs2-m6-notes"></textarea>
+    </section>
+
+    <section id="fs2-mod7" class="fs2-section">
+      <h2 class="unit-title">Module 7: Grading, Reporting, and Initial Action Research Plan</h2>
+      <div class="submitted-answers" id="answers-fs2-mod7"></div>
+      <div class="unit-actions">
+        <button class="btn btn-outline" onclick="markReviewed('fs2-mod7')">Mark as Reviewed</button>
+        <button class="btn btn-outline" onclick="copyUnitAnswers('fs2-mod7')">Copy Answers</button>
+        <button class="btn btn-outline" onclick="shareUnit('fs2-mod7')">Share Unit</button>
+      </div>
+      <div class="objectives">
+        <strong>Learning Outcome:</strong> By the end of this module, you will be able to compute student grades accurately using institutional policies, communicate learning progress professionally, and synthesize your FS 2 insights into a completed Initial Action Research Plan.<br>
+        <strong>Duration:</strong> 2 Weeks (approx. 8–12 hours)
+      </div>
+      <h3>Initial Action Research Proposal</h3>
+      <p><strong>Proposed Title:</strong> <input type="text" class="autosave" data-key="fs2-ar-title"></p>
+      <p><strong>Researcher Name:</strong> <input type="text" class="autosave" data-key="fs2-ar-name"></p>
+      <p><strong>Assigned Grade Level / Section:</strong> <input type="text" class="autosave" data-key="fs2-ar-grade"></p>
+      <p><strong>Cooperating School:</strong> <input type="text" class="autosave" data-key="fs2-ar-school"></p>
+      <h4>II. Context and Rationale</h4>
+      <p><strong>The Observed Problem:</strong></p>
+      <textarea class="autosave" data-key="fs2-ar-problem"></textarea>
+      <p><strong>Supporting Evidence:</strong></p>
+      <textarea class="autosave" data-key="fs2-ar-evidence"></textarea>
+      <p><strong>Why it Matters:</strong></p>
+      <textarea class="autosave" data-key="fs2-ar-why"></textarea>
+      <h4>III. Action Research Questions</h4>
+      <p><strong>Main Question:</strong></p>
+      <textarea class="autosave" data-key="fs2-ar-mainq"></textarea>
+      <h4>IV. Proposed Intervention</h4>
+      <textarea class="autosave" data-key="fs2-ar-intervention"></textarea>
+      <h4>V. Methods (Participants, Data Collection, Analysis)</h4>
+      <textarea class="autosave" data-key="fs2-ar-methods"></textarea>
+      <h4>VI. Work Plan and Timelines</h4>
+      <textarea class="autosave" data-key="fs2-ar-timeline"></textarea>
+      <h4>VII. Cost Estimates / Materials Needed</h4>
+      <textarea class="autosave" data-key="fs2-ar-cost"></textarea>
+      <h4>VIII. References</h4>
+      <textarea class="autosave" data-key="fs2-ar-refs"></textarea>
+      <h3>Guide Questions Reflection</h3>
+      <textarea class="autosave" data-key="fs2-m7-reflection"></textarea>
+    </section>
+
+    <!-- PORTFOLIO -->
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <h2 class="unit-title">📁 My Portfolio & Progress</h2>
+      <p>All your filled reflections and notes are automatically saved. Use the buttons below to review or export.</p>
+      <div id="portfolio-summary"></div>
+      <div style="margin-top:1.5rem;">
+        <button class="btn" onclick="exportData()">Download My Data</button>
+        <button class="btn btn-gold" onclick="showSection('home')">Back to Home</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Date Note Modal -->
+  <div class="note-modal" id="note-modal">
+    <div class="modal-content">
+      <h3 id="modal-date-title">Note for Date</h3>
+      <textarea id="modal-note" placeholder="Add a note or reminder for this date..."></textarea>
+      <label style="display:flex; align-items:center; gap:0.5rem; margin:0.8rem 0; font-weight:500;">
+        <input type="checkbox" id="modal-highlight"> Highlight this date
+      </label>
+      <div style="margin-top:1rem; text-align:right;">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn" onclick="saveNote()">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    West Visayas State University • College of Education • Bachelor of Early Childhood Education<br>
+    Field Study 2 • 2026–2027 • Interactive Workbook<br>
+    Progress is saved locally in your browser.
+  </footer>
+
+  <div id="reveal-overlay" class="reveal-overlay">
+    <div class="reveal-text">Alria’s Answers</div>
+  </div>
+  <div id="float-progress" class="float-progress">Viewed 0/7</div>
+  <div id="confetti-container" class="confetti-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

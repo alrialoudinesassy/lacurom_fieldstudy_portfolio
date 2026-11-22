@@ -58,7 +58,7 @@ function showSection(id) {
   document.querySelector(`.nav-btn[data-section="${id}"]`).classList.add('active');
   if (id === 'portfolio') renderPortfolioSummary();
   if (id === 'calendar') renderCalendar();
-  if (id.startsWith('unit')) {
+  if (id.startsWith('unit') || id.startsWith('fs2-')) {
     renderSubmittedAnswers(id);
     showReveal();
   }
@@ -71,6 +71,9 @@ function showSection(id) {
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => showSection(btn.dataset.section));
 });
+
+// FS mode based on current page
+const currentMode = location.pathname.includes('fs2') ? 'fs2' : 'fs1';
 
 // Auto-save for textareas, inputs, selects
 document.querySelectorAll('.autosave').forEach(el => {
@@ -152,11 +155,16 @@ const months = [
 ];
 
 let currentNoteDate = null;
+let currentNotePrefix = '';
 
 function renderCalendar() {
   const container = document.getElementById('calendar-container');
   if (!container) return;
   container.innerHTML = '';
+  const prefix = currentMode === 'fs2' ? 'fs2-' : '';
+  const title = currentMode === 'fs2' ? 'FS2 Calendar 2026–2027' : 'Field Study Calendar 2026–2027';
+  const titleEl = document.querySelector('#calendar .unit-title');
+  if (titleEl) titleEl.textContent = '📅 ' + title;
 
   months.forEach(month => {
     const card = document.createElement('div');
@@ -166,12 +174,11 @@ function renderCalendar() {
       <div class="days-header">
         <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
       </div>
-      <div class="days-grid" id="grid-${month.name.replace(/\s/g,'')}"></div>
+      <div class="days-grid"></div>
     `;
     container.appendChild(card);
 
     const grid = card.querySelector('.days-grid');
-    // empty cells for start day
     for (let i = 0; i < month.start; i++) {
       const empty = document.createElement('div');
       empty.className = 'day-cell';
@@ -182,19 +189,22 @@ function renderCalendar() {
       cell.className = 'day-cell';
       cell.textContent = d;
       const dateStr = `${month.year}-${String(month.mon).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-      if (data['highlight-' + dateStr]) cell.classList.add('important');
-      if (data['note-' + dateStr]) cell.classList.add('has-note');
-      cell.addEventListener('click', () => openNote(dateStr, month.name + ' ' + d));
+      const noteKey = prefix + 'note-' + dateStr;
+      const highKey = prefix + 'highlight-' + dateStr;
+      if (data[highKey]) cell.classList.add('important');
+      if (data[noteKey]) cell.classList.add('has-note');
+      cell.addEventListener('click', () => openNote(dateStr, month.name + ' ' + d, prefix));
       grid.appendChild(cell);
     }
   });
 }
 
-function openNote(dateStr, title) {
+function openNote(dateStr, title, prefix = '') {
   currentNoteDate = dateStr;
+  currentNotePrefix = prefix;
   document.getElementById('modal-date-title').textContent = title;
-  document.getElementById('modal-note').value = data['note-' + dateStr] || '';
-  document.getElementById('modal-highlight').checked = !!data['highlight-' + dateStr];
+  document.getElementById('modal-note').value = data[prefix + 'note-' + dateStr] || '';
+  document.getElementById('modal-highlight').checked = !!data[prefix + 'highlight-' + dateStr];
   document.getElementById('note-modal').classList.add('show');
 }
 
@@ -206,16 +216,18 @@ function closeModal() {
 function saveNote() {
   if (!currentNoteDate) return;
   const note = document.getElementById('modal-note').value.trim();
+  const noteKey = currentNotePrefix + 'note-' + currentNoteDate;
+  const highKey = currentNotePrefix + 'highlight-' + currentNoteDate;
   if (note) {
-    data['note-' + currentNoteDate] = note;
+    data[noteKey] = note;
   } else {
-    delete data['note-' + currentNoteDate];
+    delete data[noteKey];
   }
   const highlighted = document.getElementById('modal-highlight').checked;
   if (highlighted) {
-    data['highlight-' + currentNoteDate] = true;
+    data[highKey] = true;
   } else {
-    delete data['highlight-' + currentNoteDate];
+    delete data[highKey];
   }
   saveData(data);
   closeModal();

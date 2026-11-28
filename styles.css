@@ -14,6 +14,15 @@
   --danger: #e74c3c;
 }
 
+/* Slightly more distinct palette for FS2 (still related to FS1) */
+body.fs2 {
+  --wvsu-blue: #0a6b6b;
+  --wvsu-blue-dark: #084f4f;
+  --wvsu-blue-light: #1a8a8a;
+  --wvsu-gold: #c48a2a;
+  --wvsu-gold-light: #e6b04a;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

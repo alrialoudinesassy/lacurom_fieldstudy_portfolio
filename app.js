@@ -74,6 +74,7 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
 
 // FS mode based on current page
 const currentMode = location.pathname.includes('fs2') ? 'fs2' : 'fs1';
+if (currentMode === 'fs2') document.body.classList.add('fs2');
 
 // Auto-save for textareas, inputs, selects
 document.querySelectorAll('.autosave').forEach(el => {
@@ -140,6 +141,7 @@ function updateProgress() {
 
 // Calendar
 const months = [
+  { name: 'August 2026', year: 2026, mon: 8, days: 31, start: 6 },
   { name: 'September 2026', year: 2026, mon: 9, days: 30, start: 2 },
   { name: 'October 2026', year: 2026, mon: 10, days: 31, start: 4 },
   { name: 'November 2026', year: 2026, mon: 11, days: 30, start: 0 },

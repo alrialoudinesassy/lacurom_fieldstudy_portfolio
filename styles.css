@@ -236,10 +236,26 @@ textarea {
   resize: vertical;
 }
 
-.yesno {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
+.yesno-cell.yes-bg,
+.checklist tr:nth-child(even) .yesno-cell.yes-bg,
+.matrix tr:nth-child(even) .yesno-cell.yes-bg {
+  background: #d4edda !important;
+}
+.yesno-cell.no-bg,
+.checklist tr:nth-child(even) .yesno-cell.no-bg,
+.matrix tr:nth-child(even) .yesno-cell.no-bg {
+  background: #f8d7da !important;
+}
+
+.evidence-area {
+  margin: 0.8rem 0 1.2rem;
+}
+.evidence-preview img {
+  display: block;
+  max-width: 220px;
+  border: 1px solid var(--gray-border);
+  border-radius: 6px;
+  margin-top: 0.4rem;
 }
 
 .yesno label {
@@ -446,6 +462,19 @@ textarea {
   padding: 0.8rem 1rem;
   margin: 0.6rem 0;
   box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.section-answers {
+  margin: 0.8rem 0 1.2rem 0;
+  padding-left: 0.3rem;
+}
+.section-reactions {
+  margin-top: 0.4rem;
+  padding-left: 0.2rem;
+}
+.inline-answer strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--wvsu-blue-dark);
 }
 .answer-card strong {
   color: var(--wvsu-blue-dark);

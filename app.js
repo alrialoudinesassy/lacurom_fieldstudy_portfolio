@@ -30,18 +30,7 @@ async function loadOfficialAnswers() {
         const key = el.dataset.key;
         if (data[key] !== undefined) el.value = data[key];
       });
-      document.querySelectorAll('.yesno-cell').forEach(cell => {
-        const key = cell.dataset.key;
-        cell.innerHTML = createYesNo(key);
-        cell.querySelectorAll('input').forEach(radio => {
-          radio.addEventListener('change', () => {
-            data[key] = radio.value;
-            saveData(data);
-            updateProgress();
-            renderSubmittedAnswers();
-          });
-        });
-      });
+      document.querySelectorAll('.yesno-cell').forEach(bindYesNo);
       updateProgress();
       renderSubmittedAnswers();
     }
@@ -106,16 +95,77 @@ function createYesNo(key) {
   `;
 }
 
-document.querySelectorAll('.yesno-cell').forEach(cell => {
+function updateYesNoColor(cell, value) {
+  cell.classList.remove('yes-bg', 'no-bg');
+  if (value === 'Yes') cell.classList.add('yes-bg');
+  if (value === 'No') cell.classList.add('no-bg');
+}
+
+function bindYesNo(cell) {
   const key = cell.dataset.key;
   cell.innerHTML = createYesNo(key);
+  updateYesNoColor(cell, data[key]);
   cell.querySelectorAll('input').forEach(radio => {
-    radio.addEventListener('change', () => {
+    radio.addEventListener('click', (e) => {
+      // Click the same option again to clear it
+      if (data[key] === radio.value) {
+        e.preventDefault();
+        radio.checked = false;
+        delete data[key];
+        saveData(data);
+        updateYesNoColor(cell, '');
+        updateProgress();
+        renderSubmittedAnswers();
+        return;
+      }
       data[key] = radio.value;
       saveData(data);
+      updateYesNoColor(cell, radio.value);
       updateProgress();
       renderSubmittedAnswers();
     });
+  });
+}
+
+document.querySelectorAll('.yesno-cell').forEach(bindYesNo);
+
+// Evidence photo upload for checklists
+document.querySelectorAll('.evidence-area').forEach(area => {
+  const btn = area.querySelector('.add-evidence-btn');
+  const input = area.querySelector('.evidence-input');
+  const preview = area.querySelector('.evidence-preview');
+  const key = 'evidence-' + area.dataset.evidence;
+
+  function showPreview() {
+    if (data[key]) {
+      preview.innerHTML = `
+        <img src="${data[key]}" alt="Evidence" style="max-width:200px; border-radius:6px; margin-top:0.5rem;">
+        <button type="button" class="btn btn-outline remove-evidence-btn" style="margin-top:0.4rem; font-size:0.85rem;">Remove Photo</button>
+      `;
+      preview.querySelector('.remove-evidence-btn').addEventListener('click', () => {
+        delete data[key];
+        saveData(data);
+        preview.innerHTML = '';
+        input.value = '';
+      });
+    } else {
+      preview.innerHTML = '';
+    }
+  }
+
+  showPreview();
+
+  btn.addEventListener('click', () => input.click());
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      data[key] = reader.result;
+      saveData(data);
+      showPreview();
+    };
+    reader.readAsDataURL(file);
   });
 });
 
@@ -278,55 +328,79 @@ function clearAllData() {
   }
 }
 
-// Render readable Submitted Answers for a unit (or all)
+// Render answers under each section (A, B, C...) with one reaction set per section
 function renderSubmittedAnswers(unitId) {
-  const units = unitId ? [unitId] : ['unit1','unit2','unit3','unit4','unit5','unit6'];
+  const units = unitId ? [unitId] : ['unit1','unit2','unit3','unit4','unit5','unit6','fs2-mod1','fs2-mod2','fs2-mod3','fs2-mod4','fs2-mod5','fs2-mod6','fs2-mod7'];
   units.forEach(uid => {
-    const container = document.getElementById('answers-' + uid);
-    if (!container) return;
     const section = document.getElementById(uid);
     if (!section) return;
 
-    const fields = section.querySelectorAll('.autosave, .yesno-cell');
-    let html = '<h3>Submitted Answers</h3>';
-    let hasAny = false;
+    // Clean previous injected content
+    section.querySelectorAll('.inline-answer, .section-reactions').forEach(el => el.remove());
 
-    fields.forEach(el => {
-      const key = el.dataset.key;
-      if (!key || !data[key] || String(data[key]).trim() === '') return;
-      hasAny = true;
-
-      // Find a nearby label
-      let label = key;
-      const parent = el.closest('li, tr, p, div');
-      if (parent) {
-        const strong = parent.querySelector('strong');
-        if (strong) label = strong.textContent.replace(/:$/, '').trim();
-        else {
-          const td = el.closest('td');
-          if (td && td.previousElementSibling) {
-            label = td.previousElementSibling.textContent.trim() || label;
-          }
-        }
+    const headings = section.querySelectorAll('h3');
+    headings.forEach((heading, idx) => {
+      // Collect fields that belong to this heading (until the next h3)
+      const fields = [];
+      let node = heading.nextElementSibling;
+      while (node && node.tagName !== 'H3') {
+        node.querySelectorAll?.('.autosave, .yesno-cell').forEach(el => fields.push(el));
+        node = node.nextElementSibling;
       }
 
-      const value = String(data[key]).replace(/</g, '<').replace(/>/g, '>');
-      const reactions = getReactions(key);
-      html += `<div class="answer-card">
-        <strong>${label}</strong>
-        <p>${value}</p>
-        <div class="reactions">
-          <button class="reaction-btn ${reactions.insightful ? 'active' : ''}" onclick="react('${key}','insightful')">👍 Insightful</button>
-          <button class="reaction-btn ${reactions.good ? 'active' : ''}" onclick="react('${key}','good')">💡 Good point</button>
-          <button class="reaction-btn ${reactions.question ? 'active' : ''}" onclick="react('${key}','question')">❓ Question</button>
-        </div>
-      </div>`;
-    });
+      if (fields.length === 0) return;
 
-    if (!hasAny) {
-      html += '<p class="answer-empty">No answers submitted yet for this unit.</p>';
-    }
-    container.innerHTML = html;
+      // Build a container for this section's answers + reactions
+      const wrapper = document.createElement('div');
+      wrapper.className = 'section-answers';
+      let hasAnswers = false;
+
+      fields.forEach(el => {
+        const key = el.dataset.key;
+        if (!key || !data[key] || String(data[key]).trim() === '') return;
+        hasAnswers = true;
+
+        let label = key;
+        const parent = el.closest('li, tr, p, div');
+        if (parent) {
+          const strong = parent.querySelector('strong');
+          if (strong) label = strong.textContent.replace(/:$/, '').trim();
+          else if (el.closest('td')?.previousElementSibling) {
+            label = el.closest('td').previousElementSibling.textContent.trim() || label;
+          }
+        }
+
+        const value = String(data[key]).replace(/</g, '<').replace(/>/g, '>');
+        const card = document.createElement('div');
+        card.className = 'inline-answer answer-card';
+        card.innerHTML = `<strong>${label}</strong><p>${value}</p>`;
+        wrapper.appendChild(card);
+      });
+
+      if (hasAnswers) {
+        // One reaction set for the whole section
+        const sectionKey = uid + '-section-' + idx;
+        const reactions = getReactions(sectionKey);
+        const reactDiv = document.createElement('div');
+        reactDiv.className = 'section-reactions';
+        reactDiv.innerHTML = `
+          <div class="reactions">
+            <button class="reaction-btn ${reactions.insightful ? 'active' : ''}" onclick="react('${sectionKey}','insightful')">👍 Insightful</button>
+            <button class="reaction-btn ${reactions.good ? 'active' : ''}" onclick="react('${sectionKey}','good')">💡 Good point</button>
+            <button class="reaction-btn ${reactions.question ? 'active' : ''}" onclick="react('${sectionKey}','question')">❓ Question</button>
+          </div>
+        `;
+        wrapper.appendChild(reactDiv);
+
+        // Insert the wrapper just before the next heading (or at the end of the section content)
+        const nextHeading = headings[idx + 1];
+        if (nextHeading) {
+          nextHeading.parentNode.insertBefore(wrapper, nextHeading);
+        } else {
+          heading.parentNode.appendChild(wrapper);
+        }
+      }
+    });
   });
 }
 

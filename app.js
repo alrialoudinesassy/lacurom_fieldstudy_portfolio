@@ -556,4 +556,28 @@ function renderDashboard() {
   container.innerHTML = html;
 }
 
+function wrapUnitSections() {
+  ['unit2', 'unit3', 'unit4', 'unit5', 'unit6'].forEach(id => {
+    const section = document.getElementById(id);
+    if (!section) return;
+    section.classList.add('unit-feed');
+    const kids = Array.from(section.children);
+    let body = null;
+    kids.forEach(node => {
+      if (node.tagName === 'H3') {
+        const card = document.createElement('article');
+        card.className = 'feed-card';
+        body = document.createElement('div');
+        body.className = 'feed-body';
+        node.replaceWith(card);
+        card.appendChild(node);
+        card.appendChild(body);
+      } else if (body && node.parentElement === section) {
+        body.appendChild(node);
+      }
+    });
+  });
+}
+wrapUnitSections();
+
 console.log('WVSU Field Study Workbook loaded. Progress saved locally.');

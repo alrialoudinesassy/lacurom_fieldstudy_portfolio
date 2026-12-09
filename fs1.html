@@ -37,15 +37,30 @@
 
   <main>
     <!-- HOME -->
-    <section id="home" class="active">
-      <div class="home-hero">
-        <h2>Field Study Workbook</h2>
-        <p>Interactive digital version of your FS 1 & 2 C guide. Fill checklists, matrices, and reflections. Your progress is saved automatically in this browser.</p>
-        <div class="progress-bar"><div class="progress-fill" id="overall-progress"></div></div>
-        <p id="progress-text">Loading progress...</p>
-        <div style="margin-top:1.5rem;">
-          <button class="btn" onclick="exportData()">Export All Data</button>
-          <button class="btn btn-outline" onclick="clearAllData()">Clear All Saved Data</button>
+        <section id="home" class="active dash-home">
+      <div class="dash-hero home-hero">
+        <span class="dash-badge">Field Study 1</span>
+        <h2>Your classroom observations, in one place</h2>
+        <p>Interactive digital version of your FS 1 guide. Fill checklists, matrices, and reflections. Your progress is saved automatically in this browser.</p>
+        <button class="btn" onclick="showSection('unit1')">Open Unit 1</button>
+      </div>
+
+      <div class="dash-float">
+        <div class="dash-float-progress">
+          <div class="progress-bar"><div class="progress-fill" id="overall-progress"></div></div>
+          <p id="progress-text">Loading progress...</p>
+        </div>
+        <button class="btn" onclick="exportData()">Export All Data</button>
+        <button class="btn btn-outline" onclick="clearAllData()">Clear All Saved Data</button>
+      </div>
+
+      <div class="dash-welcome">
+        <div class="dash-photo" role="img" aria-label="Dashboard photo"></div>
+        <div>
+          <h3>Your workbook</h3>
+          <p>Start with a unit, check the calendar, or review what you have already written. The photo area uses <strong>dashboard-bg.png</strong> when you add that file beside this page.</p>
+          <button class="btn" onclick="showSection('calendar')">Open Calendar</button>
+          <button class="btn btn-outline" onclick="showSection('portfolio')">My Portfolio</button>
         </div>
       </div>
 
@@ -61,7 +76,7 @@
         <strong>Unit 6:</strong> Assessment Practices — Formative/summative alignment & documentation
       </div>
     </section>
-
+    
     <!-- CALENDAR -->
     <section id="calendar">
       <h2 class="unit-title">📅 Field Study Calendar 2026–2027</h2>

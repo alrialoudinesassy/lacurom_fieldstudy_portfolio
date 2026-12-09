@@ -17,15 +17,34 @@ function saveData(data) {
 
 let data = loadData();
 
+// Drop the old sample answers so a test starts blank. Real answers are left alone.
+const sampleAnswers = {
+  'u1-notes': 'Sample note: Observation is the foundation of Field Study 1. I learned to focus on environment, learners, and teachers with purpose and intentionality.',
+  'u2-gate-notes': 'There are separate pedestrian walkways away from the main vehicle entrance.',
+  'u2-seating': 'Tables are lightweight and can be rearranged for circle time.',
+  'u2-portfolio-obs': 'The classroom has low bulletin boards and a dedicated reading corner.'
+};
+let clearedSample = false;
+Object.keys(sampleAnswers).forEach(key => {
+  if (data[key] === sampleAnswers[key]) {
+    delete data[key];
+    clearedSample = true;
+  }
+});
+if (clearedSample && data['u2-gate-status'] === 'Yes' && data['u2-gate-notes'] === undefined) {
+  delete data['u2-gate-status'];
+}
+if (clearedSample) saveData(data);
+
 // Load official answers from answers.json (for public viewing on Netlify)
 async function loadOfficialAnswers() {
   try {
     const res = await fetch('./answers.json');
     if (res.ok) {
       const official = await res.json();
+      if (!official || typeof official !== 'object' || !Object.keys(official).length) return;
       data = { ...data, ...official };
       saveData(data); // keep local copy
-      // Re-populate form fields
       document.querySelectorAll('.autosave').forEach(el => {
         const key = el.dataset.key;
         if (data[key] !== undefined) el.value = data[key];
@@ -71,7 +90,7 @@ document.querySelectorAll('.autosave').forEach(el => {
   if (data[key] !== undefined) {
     el.value = data[key];
   }
-  el.addEventListener('input', () => {
+  const saveField = () => {
     data[key] = el.value;
     saveData(data);
     const status = el.parentElement.querySelector('.save-status') || document.getElementById('save-' + key.split('-')[0]);
@@ -81,7 +100,9 @@ document.querySelectorAll('.autosave').forEach(el => {
     }
     updateProgress();
     renderSubmittedAnswers();
-  });
+  };
+  el.addEventListener('input', saveField);
+  if (el.tagName === 'SELECT') el.addEventListener('change', saveField);
 });
 
 // Yes/No cells
@@ -107,7 +128,6 @@ function bindYesNo(cell) {
   updateYesNoColor(cell, data[key]);
   cell.querySelectorAll('input').forEach(radio => {
     radio.addEventListener('click', (e) => {
-      // Click the same option again to clear it
       if (data[key] === radio.value) {
         e.preventDefault();
         radio.checked = false;
@@ -169,7 +189,6 @@ document.querySelectorAll('.evidence-area').forEach(area => {
   });
 });
 
-// Progress calculation (rough estimate based on filled fields)
 function updateProgress() {
   const allFields = document.querySelectorAll('.autosave, .yesno-cell input');
   let filled = 0;
@@ -180,7 +199,6 @@ function updateProgress() {
       filled++;
     }
   });
-  // Approximate total possible fields (tune as needed)
   const total = Math.max(allFields.length, 80);
   const pct = Math.min(100, Math.round((filled / total) * 100));
   const bar = document.getElementById('overall-progress');
@@ -189,7 +207,6 @@ function updateProgress() {
   if (text) text.textContent = `Overall progress: ${pct}% of fields filled`;
 }
 
-// Calendar
 const months = [
   { name: 'August 2026', year: 2026, mon: 8, days: 31, start: 6 },
   { name: 'September 2026', year: 2026, mon: 9, days: 30, start: 2 },
@@ -215,14 +232,15 @@ function renderCalendar() {
   container.innerHTML = '';
   const prefix = currentMode === 'fs2' ? 'fs2-' : '';
   const title = currentMode === 'fs2' ? 'FS2 Calendar 2026–2027' : 'Field Study Calendar 2026–2027';
-  const titleEl = document.querySelector('#calendar .unit-title');
-  if (titleEl) titleEl.textContent = '📅 ' + title;
+  const titleEl = document.querySelector('#calendar .cal-title');
+  if (titleEl) titleEl.textContent = title;
 
   months.forEach(month => {
     const card = document.createElement('div');
     card.className = 'month-card';
+    const shortName = month.name.replace(/ \d+$/, '');
     card.innerHTML = `
-      <div class="month-header">${month.name}</div>
+      <div class="month-header">${shortName}<span>${month.year}</span></div>
       <div class="days-header">
         <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
       </div>
@@ -290,7 +308,6 @@ document.getElementById('note-modal').addEventListener('click', (e) => {
   if (e.target.id === 'note-modal') closeModal();
 });
 
-// Portfolio summary
 function renderPortfolioSummary() {
   const container = document.getElementById('portfolio-summary');
   const keys = Object.keys(data).filter(k => k.startsWith('u') && data[k] && data[k].toString().trim());
@@ -311,7 +328,6 @@ function renderPortfolioSummary() {
   container.innerHTML = html;
 }
 
-// Export / Clear
 function exportData() {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
@@ -328,38 +344,28 @@ function clearAllData() {
   }
 }
 
-// Render answers under each section (A, B, C...) with one reaction set per section
 function renderSubmittedAnswers(unitId) {
   const units = unitId ? [unitId] : ['unit1','unit2','unit3','unit4','unit5','unit6','fs2-mod1','fs2-mod2','fs2-mod3','fs2-mod4','fs2-mod5','fs2-mod6','fs2-mod7'];
   units.forEach(uid => {
     const section = document.getElementById(uid);
     if (!section) return;
-
-    // Clean previous injected content
     section.querySelectorAll('.inline-answer, .section-reactions').forEach(el => el.remove());
-
     const headings = section.querySelectorAll('h3');
     headings.forEach((heading, idx) => {
-      // Collect fields that belong to this heading (until the next h3)
       const fields = [];
       let node = heading.nextElementSibling;
       while (node && node.tagName !== 'H3') {
         node.querySelectorAll?.('.autosave, .yesno-cell').forEach(el => fields.push(el));
         node = node.nextElementSibling;
       }
-
       if (fields.length === 0) return;
-
-      // Build a container for this section's answers + reactions
       const wrapper = document.createElement('div');
       wrapper.className = 'section-answers';
       let hasAnswers = false;
-
       fields.forEach(el => {
         const key = el.dataset.key;
         if (!key || !data[key] || String(data[key]).trim() === '') return;
         hasAnswers = true;
-
         let label = key;
         const parent = el.closest('li, tr, p, div');
         if (parent) {
@@ -369,16 +375,13 @@ function renderSubmittedAnswers(unitId) {
             label = el.closest('td').previousElementSibling.textContent.trim() || label;
           }
         }
-
         const value = String(data[key]).replace(/</g, '<').replace(/>/g, '>');
         const card = document.createElement('div');
         card.className = 'inline-answer answer-card';
         card.innerHTML = `<strong>${label}</strong><p>${value}</p>`;
         wrapper.appendChild(card);
       });
-
       if (hasAnswers) {
-        // One reaction set for the whole section
         const sectionKey = uid + '-section-' + idx;
         const reactions = getReactions(sectionKey);
         const reactDiv = document.createElement('div');
@@ -391,8 +394,6 @@ function renderSubmittedAnswers(unitId) {
           </div>
         `;
         wrapper.appendChild(reactDiv);
-
-        // Insert the wrapper just before the next heading (or at the end of the section content)
         const nextHeading = headings[idx + 1];
         if (nextHeading) {
           nextHeading.parentNode.insertBefore(wrapper, nextHeading);
@@ -404,18 +405,14 @@ function renderSubmittedAnswers(unitId) {
   });
 }
 
-// Init
 updateProgress();
 loadOfficialAnswers().then(() => {
   renderSubmittedAnswers();
   renderDashboard();
   updateFloatProgress();
-  // Support direct hash links
   const hash = location.hash.slice(1);
   if (hash && document.getElementById(hash)) showSection(hash);
 });
-
-// ===== New features =====
 
 const REVIEW_KEY = 'wvsu_fs_reviewed';
 function getReviewed() {
@@ -432,7 +429,6 @@ function markReviewed(unitId) {
   launchConfetti();
   updateFloatProgress();
   renderDashboard();
-  // Update button text
   const btn = document.querySelector(`#${unitId} .unit-actions button`);
   if (btn) btn.textContent = 'Reviewed ✓';
 }
@@ -448,7 +444,7 @@ function showReveal() {
   const overlay = document.getElementById('reveal-overlay');
   if (!overlay) return;
   overlay.classList.remove('show');
-  void overlay.offsetWidth; // restart animation
+  void overlay.offsetWidth;
   overlay.classList.add('show');
 }
 
@@ -468,7 +464,6 @@ function launchConfetti() {
   }
 }
 
-// Reactions
 const REACTION_KEY = 'wvsu_fs_reactions';
 function getReactions(key) {
   try {
@@ -484,7 +479,6 @@ function react(key, type) {
   renderSubmittedAnswers();
 }
 
-// Theme
 document.getElementById('theme-toggle')?.addEventListener('click', () => {
   document.body.classList.toggle('dark');
   localStorage.setItem('wvsu_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
@@ -496,14 +490,12 @@ if (localStorage.getItem('wvsu_theme') === 'dark') {
   if (t) t.textContent = '☀️';
 }
 
-// Reading mode
 document.getElementById('reading-toggle')?.addEventListener('click', () => {
   document.body.classList.toggle('reading-mode');
   const btn = document.getElementById('reading-toggle');
   btn.textContent = document.body.classList.contains('reading-mode') ? '✕' : '📖';
 });
 
-// Copy unit answers
 function copyUnitAnswers(unitId) {
   const section = document.getElementById(unitId);
   if (!section) return;
@@ -518,7 +510,6 @@ function copyUnitAnswers(unitId) {
   }).catch(() => alert('Copy failed — select and copy manually.'));
 }
 
-// Share unit
 function shareUnit(unitId) {
   const url = location.origin + location.pathname + '#' + unitId;
   navigator.clipboard.writeText(url).then(() => {
@@ -526,7 +517,6 @@ function shareUnit(unitId) {
   }).catch(() => alert('Link: ' + url));
 }
 
-// Dashboard
 function renderDashboard() {
   const container = document.getElementById('dashboard');
   if (!container) return;
@@ -534,14 +524,11 @@ function renderDashboard() {
   const reviewedCount = Object.keys(reviewed).length;
   const answerKeys = Object.keys(data).filter(k => k.startsWith('u') && data[k] && String(data[k]).trim());
   const totalAnswers = answerKeys.length;
-
-  // Simple keyword extraction
   const text = answerKeys.map(k => data[k]).join(' ').toLowerCase();
   const words = text.match(/\b[a-z]{5,}\b/g) || [];
   const freq = {};
   words.forEach(w => { if (!['there','their','about','would','could','should','which','these','those','other'].includes(w)) freq[w] = (freq[w]||0)+1; });
   const top = Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([w])=>w);
-
   let html = `
     <div class="dash-card"><strong>${reviewedCount}/6</strong>Units Reviewed</div>
     <div class="dash-card"><strong>${totalAnswers}</strong>Answers Filled</div>
@@ -581,3 +568,4 @@ function wrapUnitSections() {
 wrapUnitSections();
 
 console.log('WVSU Field Study Workbook loaded. Progress saved locally.');
+

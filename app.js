@@ -225,6 +225,93 @@ document.querySelectorAll('.evidence-area').forEach(area => {
   });
 });
 
+document.querySelectorAll('.evidence-area').forEach(area => {
+  const fileBtn = area.querySelector('.add-file-btn');
+  const fileInput = area.querySelector('.file-input');
+  const filePreview = area.querySelector('.file-preview');
+  if (!fileBtn || !fileInput || !filePreview) return;
+  const fileKey = 'files-' + area.dataset.evidence;
+  if (!Array.isArray(data[fileKey])) data[fileKey] = [];
+
+  const safe = (value) => String(value || 'File').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const kindOf = (file) => {
+    const name = file.name || '';
+    if (file.type.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp|svg|heic|avif)$/i.test(name)) return 'image';
+    if (file.type === 'application/pdf' || /\.pdf$/i.test(name)) return 'pdf';
+    if (file.type.startsWith('text/') || /\.(txt|md|csv)$/i.test(name)) return 'text';
+    return 'file';
+  };
+
+  function openAttachedFile(item) {
+    let overlay = document.getElementById('file-viewer');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'file-viewer';
+      overlay.className = 'file-viewer';
+      overlay.innerHTML = '<div class="file-viewer-box"><button type="button" class="btn btn-outline file-viewer-close">Close</button><div class="file-viewer-body"></div></div>';
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay || e.target.classList.contains('file-viewer-close')) overlay.classList.remove('show');
+      });
+      document.body.appendChild(overlay);
+    }
+    const body = overlay.querySelector('.file-viewer-body');
+    const name = safe(item.name);
+    if (item.kind === 'image') body.innerHTML = `<img src="${item.src}" alt="${name}">`;
+    else if (item.kind === 'text') {
+      let text = '';
+      try { text = decodeURIComponent(escape(atob(item.src.slice(item.src.indexOf(',') + 1)))); }
+      catch (e) { text = 'This file cannot be previewed.'; }
+      body.innerHTML = '<pre></pre>';
+      body.querySelector('pre').textContent = text;
+    } else body.innerHTML = `<iframe src="${item.src}" title="${name}"></iframe>`;
+    overlay.classList.add('show');
+  }
+
+  function showFiles() {
+    filePreview.innerHTML = '';
+    data[fileKey].forEach((item, index) => {
+      const fileButton = document.createElement('button');
+      fileButton.type = 'button';
+      fileButton.className = 'attached-file';
+      fileButton.textContent = item.name || 'File';
+      fileButton.addEventListener('click', () => openAttachedFile(item));
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'btn btn-outline remove-evidence-btn';
+      remove.textContent = 'Remove';
+      remove.addEventListener('click', () => {
+        data[fileKey].splice(index, 1);
+        saveData(data);
+        showFiles();
+      });
+      filePreview.appendChild(fileButton);
+      filePreview.appendChild(remove);
+    });
+  }
+
+  showFiles();
+  fileBtn.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    const files = Array.from(fileInput.files || []);
+    if (!files.length) return;
+    let pending = files.length;
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        data[fileKey].push({ kind: kindOf(file), src: reader.result, name: file.name });
+        pending -= 1;
+        if (pending === 0) {
+          try { saveData(data); }
+          catch (e) { alert('Those files are too large to save in this browser. Try fewer or smaller files.'); }
+          showFiles();
+          fileInput.value = '';
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+});
+
 function updateProgress() {
   const allFields = document.querySelectorAll('.autosave, .yesno-cell input');
   let filled = 0;

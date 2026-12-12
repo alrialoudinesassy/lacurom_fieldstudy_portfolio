@@ -37,8 +37,7 @@
   </nav>
 
   <main>
-    <!-- HOME -->
-       <section id="home" class="active dash-home">
+    <section id="home" class="active dash-home">
       <div class="dash-hero home-hero">
         <span class="dash-badge">Field Study 2</span>
         <h2>Your teaching practice, in one place</h2>
@@ -78,8 +77,7 @@
       </div>
     </section>
 
-    <!-- CALENDAR -->
-        <section id="calendar">
+    <section id="calendar">
       <div class="cal-poster">
         <div class="cal-banner">
           <h2 class="cal-title">Field Study Calendar 2026–2027</h2>
@@ -117,6 +115,14 @@
         <li>What qualities of that teacher would you like to develop as a future teacher?<br><textarea class="autosave" data-key="fs2-m1-q4"></textarea></li>
         <li>How does this teacher influence your own teaching identity?<br><textarea class="autosave" data-key="fs2-m1-q5"></textarea></li>
       </ol>
+      <div class="evidence-area" data-evidence="fs2-m1-reflection">
+        <button type="button" class="btn btn-outline add-evidence-btn">Add Evidence (Photo)</button>
+        <input type="file" class="evidence-input" accept="image/*,video/*,.png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif,.tif,.tiff,.svg,.avif,.mp4,.mov,.webm,.mkv" multiple style="display:none;">
+        <div class="evidence-preview"></div>
+        <button type="button" class="btn btn-outline add-file-btn">Attach File</button>
+        <input type="file" class="file-input" multiple style="display:none;">
+        <div class="file-preview"></div>
+      </div>
       <h3>Reflection Paragraph</h3>
       <textarea class="autosave" data-key="fs2-m1-reflection" placeholder="Write your short reflection here..."></textarea>
     </section>
@@ -144,11 +150,18 @@
         <li>Why is this problem happening, and what immediate, localized teacher intervention can potentially fix it?<br><textarea class="autosave" data-key="fs2-m2-q2"></textarea></li>
         <li>Is this problem narrow enough to be addressed within the duration of my FS 2 placement?<br><textarea class="autosave" data-key="fs2-m2-q3"></textarea></li>
       </ul>
+      <div class="evidence-area" data-evidence="fs2-m2-problem">
+        <button type="button" class="btn btn-outline add-evidence-btn">Add Evidence (Photo)</button>
+        <input type="file" class="evidence-input" accept="image/*,video/*,.png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif,.tif,.tiff,.svg,.avif,.mp4,.mov,.webm,.mkv" multiple style="display:none;">
+        <div class="evidence-preview"></div>
+        <button type="button" class="btn btn-outline add-file-btn">Attach File</button>
+        <input type="file" class="file-input" multiple style="display:none;">
+        <div class="file-preview"></div>
+      </div>
       <h3>Action Research Problem Statement</h3>
       <textarea class="autosave" data-key="fs2-m2-problem" placeholder="Outline the observed problem, data/observations, and formal AR question..."></textarea>
     </section>
-
-    <section id="fs2-mod3" class="fs2-section">
+        <section id="fs2-mod3" class="fs2-section">
       <h2 class="unit-title">Module 3: Planning for Teaching Assistance</h2>
       <div class="submitted-answers" id="answers-fs2-mod3"></div>
       <div class="unit-actions">
@@ -297,9 +310,6 @@
       <textarea class="autosave" data-key="fs2-m7-reflection"></textarea>
     </section>
 
-    <!-- PORTFOLIO -->
-
-    <!-- PORTFOLIO -->
     <section id="portfolio">
       <h2 class="unit-title">📁 My Portfolio & Progress</h2>
       <p>All your filled reflections and notes are automatically saved. Use the buttons below to review or export.</p>
@@ -311,7 +321,6 @@
     </section>
   </main>
 
-  <!-- Date Note Modal -->
   <div class="note-modal" id="note-modal">
     <div class="modal-content">
       <h3 id="modal-date-title">Note for Date</h3>

@@ -137,11 +137,15 @@ function bindYesNo(cell) {
   const key = cell.dataset.key;
   cell.innerHTML = createYesNo(key);
   updateYesNoColor(cell, data[key]);
-  cell.querySelectorAll('input').forEach(radio => {
+   cell.querySelectorAll('input').forEach(radio => {
+    radio.addEventListener('pointerdown', (e) => {
+      if (data[key] === radio.value) e.preventDefault();
+    });
     radio.addEventListener('click', (e) => {
       if (data[key] === radio.value) {
         e.preventDefault();
         radio.checked = false;
+        setTimeout(() => { radio.checked = false; }, 0);
         delete data[key];
         saveData(data);
         updateYesNoColor(cell, '');
@@ -385,28 +389,25 @@ function renderSubmittedAnswers(unitId) {
     section.querySelectorAll('.inline-answer, .section-reactions').forEach(el => el.remove());
 
     section.querySelectorAll('.autosave, .yesno-cell').forEach(el => {
-      if (el.closest('.checklist')) return;
+      const isChecklistNote = el.closest('.checklist') && el.tagName === 'TEXTAREA';
+      if (el.classList.contains('yesno-cell')) return;
+      if (el.closest('.checklist') && !isChecklistNote) return;
+      if ((el.tagName === 'INPUT' || el.tagName === 'SELECT') && !el.closest('td')) return;
       const key = el.dataset.key;
-      if (!key || data[key] == null || typeof data[key] === 'object' || String(data[key]).trim() === '') return;
-
-      const value = String(data[key]).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+           if (!key || data[key] == null || typeof data[key] === 'object' || String(data[key]).trim() === '') return;
       const answerKey = uid + '-answer-' + key;
       const reactions = getReactions(answerKey);
-      const card = document.createElement('div');
-      card.className = 'inline-answer answer-card';
-      card.innerHTML = `
-        <strong>Collection of Answers</strong>
-        <p>${value}</p>
-        <div class="section-reactions">
-          <div class="reactions">
-            <button class="reaction-btn ${reactions.insightful ? 'active' : ''}" onclick="react('${answerKey}','insightful')">👍 Insightful</button>
-            <button class="reaction-btn ${reactions.good ? 'active' : ''}" onclick="react('${answerKey}','good')">💡 Good point</button>
-            <button class="reaction-btn ${reactions.question ? 'active' : ''}" onclick="react('${answerKey}','question')">❓ Question</button>
-          </div>
+      const row = document.createElement('div');
+      row.className = 'section-reactions';
+      row.innerHTML = `
+        <div class="reactions">
+          <button class="reaction-btn ${reactions.insightful ? 'active' : ''}" onclick="react('${answerKey}','insightful')">👍 Insightful</button>
+          <button class="reaction-btn ${reactions.good ? 'active' : ''}" onclick="react('${answerKey}','good')">💡 Good point</button>
+          <button class="reaction-btn ${reactions.question ? 'active' : ''}" onclick="react('${answerKey}','question')">❓ Question</button>
         </div>
       `;
-      if (el.tagName === 'TD') el.appendChild(card);
-      else el.insertAdjacentElement('afterend', card);
+      if (el.tagName === 'TD') el.appendChild(row);
+      else el.insertAdjacentElement('afterend', row);
     });
   });
 }

@@ -137,7 +137,7 @@ function bindYesNo(cell) {
   const key = cell.dataset.key;
   cell.innerHTML = createYesNo(key);
   updateYesNoColor(cell, data[key]);
-   cell.querySelectorAll('input').forEach(radio => {
+  cell.querySelectorAll('input').forEach(radio => {
     radio.addEventListener('pointerdown', (e) => {
       if (data[key] === radio.value) e.preventDefault();
     });
@@ -306,7 +306,7 @@ function renderCalendar() {
 }
 
 function openNote(dateStr, title, prefix = '') {
-    currentNoteDate = dateStr;
+  currentNoteDate = dateStr;
   currentNotePrefix = prefix;
   document.getElementById('modal-date-title').textContent = title;
   document.getElementById('modal-note').value = data[prefix + 'note-' + dateStr] || '';
@@ -389,12 +389,10 @@ function renderSubmittedAnswers(unitId) {
     section.querySelectorAll('.inline-answer, .section-reactions').forEach(el => el.remove());
 
     section.querySelectorAll('.autosave, .yesno-cell').forEach(el => {
-      const isChecklistNote = el.closest('.checklist') && el.tagName === 'TEXTAREA';
-      if (el.classList.contains('yesno-cell')) return;
-      if (el.closest('.checklist') && !isChecklistNote) return;
-      if ((el.tagName === 'INPUT' || el.tagName === 'SELECT') && !el.closest('td')) return;
+      if (el.tagName !== 'TEXTAREA') return;
+      if (el.closest('table') || el.closest('.checklist')) return;
       const key = el.dataset.key;
-           if (!key || data[key] == null || typeof data[key] === 'object' || String(data[key]).trim() === '') return;
+      if (!key || data[key] == null || typeof data[key] === 'object' || String(data[key]).trim() === '') return;
       const answerKey = uid + '-answer-' + key;
       const reactions = getReactions(answerKey);
       const row = document.createElement('div');
@@ -507,10 +505,10 @@ function copyUnitAnswers(unitId) {
   const section = document.getElementById(unitId);
   if (!section) return;
   let text = `=== ${unitId.toUpperCase()} ANSWERS ===\n\n`;
-  section.querySelectorAll('.answer-card').forEach(card => {
-    const label = card.querySelector('strong')?.textContent || '';
-    const value = card.querySelector('p')?.textContent || '';
-    text += `${label}\n${value}\n\n`;
+  section.querySelectorAll('.autosave, .yesno-cell').forEach(el => {
+    const key = el.dataset.key;
+    if (!key || data[key] == null || typeof data[key] === 'object' || String(data[key]).trim() === '') return;
+    text += `${String(data[key]).trim()}\n\n`;
   });
   navigator.clipboard.writeText(text).then(() => {
     alert('Answers copied to clipboard!');
@@ -575,4 +573,3 @@ function wrapUnitSections() {
 wrapUnitSections();
 
 console.log('WVSU Field Study Workbook loaded. Progress saved locally.');
-

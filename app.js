@@ -312,6 +312,34 @@ document.querySelectorAll('.evidence-area').forEach(area => {
   });
 });
 
+document.querySelectorAll('.teacher-photo-wrap').forEach(wrap => {
+  const key = wrap.dataset.photoKey;
+  const img = wrap.querySelector('img');
+  const input = wrap.querySelector('input');
+  const btn = wrap.querySelector('button');
+  const show = () => {
+    if (data[key]) {
+      img.src = data[key];
+      img.classList.add('is-set');
+    }
+  };
+  show();
+  btn.addEventListener('click', () => input.click());
+  input.addEventListener('change', () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      data[key] = reader.result;
+      try { saveData(data); }
+      catch (e) { alert('That photo is too large to save in this browser. Try a smaller photo.'); }
+      show();
+      input.value = '';
+    };
+    reader.readAsDataURL(file);
+  });
+});
+
 function updateProgress() {
   const allFields = document.querySelectorAll('.autosave, .yesno-cell input');
   let filled = 0;

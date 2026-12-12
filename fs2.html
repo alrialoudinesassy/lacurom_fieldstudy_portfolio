@@ -25,6 +25,7 @@
     <ul id="nav-list">
       <li><button class="nav-btn active" data-section="home">Home</button></li>
       <li><button class="nav-btn" data-section="calendar">Calendar</button></li>
+      <li><button class="nav-btn" data-section="fs2-teacher">Profile</button></li>
       <li><button class="nav-btn" data-section="fs2-mod1">Module 1</button></li>
       <li><button class="nav-btn" data-section="fs2-mod2">Module 2</button></li>
       <li><button class="nav-btn" data-section="fs2-mod3">Module 3</button></li>
@@ -40,8 +41,8 @@
     <section id="home" class="active dash-home">
       <div class="dash-hero home-hero">
         <span class="dash-badge">Field Study 2</span>
-        <h2>Your teaching practice, in one place</h2>
-        <p>Interactive digital version of your FS 2 guide. Fill checklists, matrices, and reflections. Your progress is saved automatically in this browser.</p>
+        <h2>From Classroom Observations to Action: My FS 2 Modules Across WVSU-ILS and Sambag Elementary School</h2>
+        <p>This is my personal website portfolio for Field Study 2. Here I document my lesson plans, teaching experiences, assessment tools, and the development of my Action Research based on my actual practice in the kindergarten classroom. Everything I write is saved automatically in this browser.</p>
         <button class="btn" onclick="showSection('fs2-mod1')">Open Module 1</button>
       </div>
 
@@ -58,7 +59,7 @@
         <div class="dash-photo" role="img" aria-label="Dashboard photo"></div>
         <div>
           <h3>Your workbook</h3>
-          <p>Start with a module, check the calendar, or review what you have already written. The photo area uses <strong>dashboard-bg.png</strong> when you add that file beside this page.</p>
+          <p>Start with a module, check the calendar, or review what you have already written.</p>
           <button class="btn" onclick="showSection('calendar')">Open Calendar</button>
           <button class="btn btn-outline" onclick="showSection('portfolio')">My Portfolio</button>
         </div>
@@ -85,6 +86,37 @@
         <div class="cal-photo"></div>
         <p class="cal-hint">Click any date to add a note or toggle a highlight.</p>
         <div id="calendar-container" class="calendar-grid"></div>
+      </div>
+    </section>
+
+    <section id="fs2-teacher">
+      <div class="teacher-poster">
+        <div class="teacher-banner">MEET YOUR TEACHER</div>
+        <div class="teacher-hero">
+          <div class="teacher-photo-wrap" data-photo-key="fs2-teacher-photo">
+            <img alt="Teacher photo">
+            <button type="button" class="btn btn-outline teacher-photo-btn">Add Photo</button>
+            <input type="file" accept="image/*" class="teacher-photo-input" style="display:none;">
+          </div>
+          <div class="teacher-id">
+            <input type="text" class="autosave teacher-name" data-key="fs2-teacher-name" placeholder="Your Name">
+            <input type="text" class="autosave teacher-role" data-key="fs2-teacher-role" placeholder="Early Childhood Teacher">
+          </div>
+        </div>
+        <div class="teacher-notebook">
+          <div class="teacher-grid">
+            <div>
+              <h3>About Me</h3>
+              <textarea class="autosave" data-key="fs2-teacher-about" placeholder="A short introduction..."></textarea>
+            </div>
+            <div>
+              <h3>Awards</h3>
+              <textarea class="autosave" data-key="fs2-teacher-awards" placeholder="Awards or recognitions..."></textarea>
+            </div>
+          </div>
+          <h3>Experience</h3>
+          <textarea class="autosave" data-key="fs2-teacher-experience" placeholder="Teaching and field experience..."></textarea>
+        </div>
       </div>
     </section>
 
@@ -126,8 +158,7 @@
       <h3>Reflection Paragraph</h3>
       <textarea class="autosave" data-key="fs2-m1-reflection" placeholder="Write your short reflection here..."></textarea>
     </section>
-
-    <section id="fs2-mod2" class="fs2-section">
+        <section id="fs2-mod2" class="fs2-section">
       <h2 class="unit-title">Module 2: Action Research Foundations</h2>
       <div class="submitted-answers" id="answers-fs2-mod2"></div>
       <div class="unit-actions">
@@ -161,7 +192,8 @@
       <h3>Action Research Problem Statement</h3>
       <textarea class="autosave" data-key="fs2-m2-problem" placeholder="Outline the observed problem, data/observations, and formal AR question..."></textarea>
     </section>
-        <section id="fs2-mod3" class="fs2-section">
+
+     <section id="fs2-mod3" class="fs2-section">
       <h2 class="unit-title">Module 3: Planning for Teaching Assistance</h2>
       <div class="submitted-answers" id="answers-fs2-mod3"></div>
       <div class="unit-actions">
@@ -170,13 +202,36 @@
         <button class="btn btn-outline" onclick="shareUnit('fs2-mod3')">Share Unit</button>
       </div>
       <div class="objectives">
-        <p><strong>Name of Resource Teacher:</strong> <input type="text" class="autosave" data-key="fs2-m3-rt" style="max-width:220px; display:inline-block;"></p>
+        <p><strong>Name of Resource Teacher:</strong> <input type="text" class="autosave" data-key="fs2-m3-rt" style="max-width:220px; display:inline-block;"> &nbsp; <strong>Date Observed:</strong> <input type="date" class="autosave" data-key="fs2-m3-date" style="max-width:160px; display:inline-block;"></p>
         <p><strong>School:</strong> <input type="text" class="autosave" data-key="fs2-m3-school" style="max-width:200px; display:inline-block;"> &nbsp; <strong>Grade Level:</strong> <input type="text" class="autosave" data-key="fs2-m3-grade" style="max-width:120px; display:inline-block;"></p>
+        <p><strong>Signature of RT:</strong> <input type="text" class="autosave" data-key="fs2-m3-sig" style="max-width:220px; display:inline-block;"></p>
       </div>
-      <h3>Teaching Assistance & Routine Checklist</h3>
+      <div class="objectives">
+        <strong>Learning Outcome:</strong> By the end of this module, you will be able to collaborate effectively with your cooperating teacher to establish routines, assign teaching assistance tasks, and manage classroom environments safely.<br>
+        <strong>Time Allotment:</strong> Duration: 1 Week (approx. 4–6 hours)
+      </div>
+      <h3>Instructions</h3>
+      <ol>
+        <li>Meet formally with your cooperating teacher to discuss your role, schedule, and specific areas where you can provide immediate assistance (e.g., checking attendance, managing group work, preparing materials).</li>
+        <li>Document the classroom routine, rules, and physical setup currently used by your cooperating teacher.</li>
+        <li>Draft a “Teaching Assistance Agreement” or checklist outlining your daily responsibilities.</li>
+      </ol>
+      <h3>Guide Questions</h3>
+      <ul>
+        <li>What are the established routines in the classroom, and how do they prevent chaos or maximize instructional time?<br><textarea class="autosave" data-key="fs2-m3-q1"></textarea></li>
+        <li>How can I proactively assist my cooperating teacher without disrupting their established flow?<br><textarea class="autosave" data-key="fs2-m3-q2"></textarea></li>
+        <li>What parts of physical or virtual classroom management seem to require the most support?<br><textarea class="autosave" data-key="fs2-m3-q3"></textarea></li>
+      </ul>
+      <h3>Expected Output</h3>
+      <ul>
+        <li><strong>Teaching Assistance Plan &amp; Reflection Log:</strong> A signed checklist of your specific routine duties along with a written reflection on classroom management styles.</li>
+        <li><strong>Reflection Essay on the Guide Questions</strong></li>
+      </ul>
+      <h3>Part 1: Teaching Assistance &amp; Routine Checklist</h3>
+      <p><em>Review and check the daily classroom routines you assisted with. Ensure both you and your Cooperating Teacher (CT) sign the document at the end of the week. You may opt to add tables according to your needs.</em></p>
       <table class="matrix">
         <thead>
-          <tr><th>Routine / Duty</th><th>Specific Tasks</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+          <tr><th>Routine / Duty</th><th>Specific Tasks Performed</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
         </thead>
         <tbody>
           <tr><td>1. Morning/Entry Routine</td><td><textarea class="autosave" data-key="fs2-m3-r1-tasks"></textarea></td><td><input type="text" class="autosave" data-key="fs2-m3-r1-mon"></td><td><input type="text" class="autosave" data-key="fs2-m3-r1-tue"></td><td><input type="text" class="autosave" data-key="fs2-m3-r1-wed"></td><td><input type="text" class="autosave" data-key="fs2-m3-r1-thu"></td><td><input type="text" class="autosave" data-key="fs2-m3-r1-fri"></td></tr>
@@ -187,8 +242,21 @@
           <tr><td>6. Dismissal Routine</td><td><textarea class="autosave" data-key="fs2-m3-r6-tasks"></textarea></td><td><input type="text" class="autosave" data-key="fs2-m3-r6-mon"></td><td><input type="text" class="autosave" data-key="fs2-m3-r6-tue"></td><td><input type="text" class="autosave" data-key="fs2-m3-r6-wed"></td><td><input type="text" class="autosave" data-key="fs2-m3-r6-thu"></td><td><input type="text" class="autosave" data-key="fs2-m3-r6-fri"></td></tr>
         </tbody>
       </table>
-      <h3>Reflection on Classroom Management</h3>
-      <textarea class="autosave" data-key="fs2-m3-reflection" placeholder="Based on your observations and assistance this week..."></textarea>
+      <h3>Confirming Signatures</h3>
+      <p><strong>Teacher Intern’s Name &amp; Signature:</strong> <input type="text" class="autosave" data-key="fs2-m3-intern-sig" style="max-width:280px; display:inline-block;"></p>
+      <p><strong>Cooperating Teacher’s Name &amp; Signature:</strong> <input type="text" class="autosave" data-key="fs2-m3-ct-sig" style="max-width:280px; display:inline-block;"></p>
+      <div class="evidence-area" data-evidence="fs2-m3-reflection">
+        <button type="button" class="btn btn-outline add-evidence-btn">Add Evidence (Photo)</button>
+        <input type="file" class="evidence-input" accept="image/*,video/*,.png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif,.tif,.tiff,.svg,.avif,.mp4,.mov,.webm,.mkv" multiple style="display:none;">
+        <div class="evidence-preview"></div>
+        <button type="button" class="btn btn-outline add-file-btn">Attach File</button>
+        <input type="file" class="file-input" multiple style="display:none;">
+        <div class="file-preview"></div>
+      </div>
+      <h3>Part 2: Reflection Log on Classroom Management Styles</h3>
+      <p><strong>Reflection Prompt:</strong> Based on your observations and assistance this week, analyze your Cooperating Teacher’s classroom management style. How do their routines impact student behavior and learning?</p>
+      <p><strong>My Reflection:</strong></p>
+      <textarea class="autosave" data-key="fs2-m3-reflection" placeholder="Write your reflection here..."></textarea>
     </section>
 
     <section id="fs2-mod4" class="fs2-section">
@@ -213,6 +281,14 @@
         <li>How does the sequence of my activities transition students smoothly from motivation to evaluation?<br><textarea class="autosave" data-key="fs2-m4-q2"></textarea></li>
         <li>How does this specific plan accommodate diverse learners (e.g., varied reading speeds, learning styles)?<br><textarea class="autosave" data-key="fs2-m4-q3"></textarea></li>
       </ul>
+      <div class="evidence-area" data-evidence="fs2-m4-notes">
+        <button type="button" class="btn btn-outline add-evidence-btn">Add Evidence (Photo)</button>
+        <input type="file" class="evidence-input" accept="image/*,video/*,.png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif,.tif,.tiff,.svg,.avif,.mp4,.mov,.webm,.mkv" multiple style="display:none;">
+        <div class="evidence-preview"></div>
+        <button type="button" class="btn btn-outline add-file-btn">Attach File</button>
+        <input type="file" class="file-input" multiple style="display:none;">
+        <div class="file-preview"></div>
+      </div>
       <h3>Lesson Plan Notes / Reflection</h3>
       <textarea class="autosave" data-key="fs2-m4-notes"></textarea>
     </section>
@@ -239,6 +315,14 @@
         <li>What unexpected classroom events occurred, and how effectively did I adapt my teaching on the spot?<br><textarea class="autosave" data-key="fs2-m5-q2"></textarea></li>
         <li>How did the students respond to the specific instructional strategy or intervention I introduced?<br><textarea class="autosave" data-key="fs2-m5-q3"></textarea></li>
       </ul>
+      <div class="evidence-area" data-evidence="fs2-m5-reflection">
+        <button type="button" class="btn btn-outline add-evidence-btn">Add Evidence (Photo)</button>
+        <input type="file" class="evidence-input" accept="image/*,video/*,.png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif,.tif,.tiff,.svg,.avif,.mp4,.mov,.webm,.mkv" multiple style="display:none;">
+        <div class="evidence-preview"></div>
+        <button type="button" class="btn btn-outline add-file-btn">Attach File</button>
+        <input type="file" class="file-input" multiple style="display:none;">
+        <div class="file-preview"></div>
+      </div>
       <h3>Post-Lesson Reflection</h3>
       <textarea class="autosave" data-key="fs2-m5-reflection"></textarea>
     </section>
@@ -265,6 +349,14 @@
         <li>What patterns emerge from the students' scores? Which specific concepts or questions did the majority of the class fail to master?<br><textarea class="autosave" data-key="fs2-m6-q2"></textarea></li>
         <li>How will I use these assessment results to modify my next teaching steps?<br><textarea class="autosave" data-key="fs2-m6-q3"></textarea></li>
       </ul>
+      <div class="evidence-area" data-evidence="fs2-m6-notes">
+        <button type="button" class="btn btn-outline add-evidence-btn">Add Evidence (Photo)</button>
+        <input type="file" class="evidence-input" accept="image/*,video/*,.png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif,.tif,.tiff,.svg,.avif,.mp4,.mov,.webm,.mkv" multiple style="display:none;">
+        <div class="evidence-preview"></div>
+        <button type="button" class="btn btn-outline add-file-btn">Attach File</button>
+        <input type="file" class="file-input" multiple style="display:none;">
+        <div class="file-preview"></div>
+      </div>
       <h3>Assessment Notes / Reflection</h3>
       <textarea class="autosave" data-key="fs2-m6-notes"></textarea>
     </section>

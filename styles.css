@@ -705,7 +705,7 @@ body.fs2 .cal-photo {
   border-radius: 18px;
   background:
     linear-gradient(160deg, rgba(6, 58, 107, 0.15), rgba(212, 160, 23, 0.12)),
-    url("photos/fs1-bg.png") center 35% / cover no-repeat,
+    url("photos/fs1-card.jpg") 32% 30% / cover no-repeat,
     linear-gradient(145deg, #0a4d8c, #d4a017);
   box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35);
 }
@@ -721,14 +721,14 @@ body.fs2 .cal-photo {
 body.fs2 .dash-hero {
   background:
     linear-gradient(100deg, rgba(8, 79, 79, 0.72) 0%, rgba(8, 79, 79, 0.28) 58%, rgba(8, 79, 79, 0.18) 100%),
-    url("photos/fs2-bg.png") center 30% / cover no-repeat,
+    url("photos/fs2-class.jpg") center 42% / cover no-repeat,
     linear-gradient(135deg, #084f4f, #1a8a8a);
 }
 
 body.fs2 .dash-photo {
   background:
     linear-gradient(160deg, rgba(8, 79, 79, 0.12), rgba(196, 138, 42, 0.1)),
-    url("photos/fs2-bg.png") center 30% / cover no-repeat,
+    url("photos/fs2-teachers-day.jpg") center 40% / cover no-repeat,
     linear-gradient(145deg, #0a6b6b, #c48a2a);
 }
 
@@ -1130,3 +1130,195 @@ body.dark .unit-feed { background: transparent; }
 body.dark .feed-card,
 body.dark .unit-feed > .objectives { background: #252b3b; border-color: #3a4155; }
 body.dark .feed-steps p { background: #2d3548; }
+
+#fs2-teacher {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+.teacher-poster {
+  position: relative;
+  background:
+    linear-gradient(#d5e3e6 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, #d5e3e6 1px, transparent 1px) 0 0 / 28px 28px,
+    #eef3f4;
+  background-repeat: repeat;
+  border-radius: 8px;
+  padding: 3.2rem 1.2rem 1.4rem;
+  overflow: hidden;
+}
+.teacher-banner {
+  position: absolute;
+  top: 1.1rem;
+  left: 34%;
+  z-index: 4;
+  transform: rotate(-7deg);
+  background: var(--wvsu-gold);
+  color: var(--wvsu-blue-dark);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 0.45rem 1.4rem;
+  box-shadow: 0 6px 14px rgba(20, 50, 60, 0.16);
+}
+.teacher-hero {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  align-items: end;
+  position: relative;
+  z-index: 2;
+}
+.teacher-photo-wrap {
+  position: relative;
+  width: 210px;
+  height: 250px;
+  margin: 0 0 -28px 36px;
+  background: #dbe7ea;
+  border: 7px solid #fff;
+  box-shadow: 0 10px 20px rgba(20, 50, 60, 0.16);
+  overflow: hidden;
+}
+.teacher-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+.teacher-photo-wrap img.is-set { display: block; }
+.teacher-photo-btn {
+  position: absolute;
+  left: 0.55rem;
+  bottom: 0.55rem;
+  background: #fff;
+}
+.teacher-id {
+  background: var(--wvsu-blue);
+  min-height: 190px;
+  margin: 1.6rem 0 0;
+  padding: 2.2rem 1.8rem 1.4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.teacher-name,
+.teacher-role {
+  width: 100%;
+  background: transparent;
+  color: #fff;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.15rem 0;
+}
+.teacher-name {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.teacher-role {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.teacher-name::placeholder,
+.teacher-role::placeholder { color: rgba(255,255,255,0.72); }
+.teacher-notebook {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  margin: 0 0.2rem 0 0.6rem;
+  padding: 2.4rem 1.6rem 1.8rem 3rem;
+  border-radius: 4px 4px 46px 4px;
+  box-shadow: 0 14px 28px rgba(20, 50, 60, 0.12);
+  background-image: radial-gradient(circle at 18px 18px, #d5e2e5 7px, transparent 8px);
+  background-size: 100% 42px;
+  background-repeat: repeat-y;
+}
+.teacher-notebook::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, transparent 50%, #e7eef0 50%, #c9d8dc 78%);
+  border-bottom-right-radius: 6px;
+  pointer-events: none;
+}
+.teacher-notebook h3 {
+  margin: 0 0 0.35rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--wvsu-blue-dark);
+  font-size: 1.45rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.teacher-notebook textarea {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  min-height: 110px;
+  padding: 0.15rem 0 0.4rem;
+  resize: vertical;
+}
+.teacher-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+  margin-bottom: 0.8rem;
+}
+@media (max-width: 700px) {
+  .teacher-banner { left: 1rem; }
+  .teacher-hero, .teacher-grid { grid-template-columns: 1fr; }
+  .teacher-photo-wrap { margin-left: 0; }
+  .teacher-name { font-size: 2rem; }
+}
+
+.fs2-section {
+  padding: 1.85rem 2rem 2.15rem;
+}
+.fs2-section h3 {
+  margin: 1.7rem 0 0.75rem;
+}
+.fs2-section h4 {
+  margin: 1.35rem 0 0.45rem;
+}
+.fs2-section p {
+  margin: 0.55rem 0;
+  line-height: 1.55;
+}
+.fs2-section ol,
+.fs2-section ul {
+  margin: 0.35rem 0 1rem;
+  padding-left: 1.35rem;
+}
+.fs2-section li {
+  margin: 0.85rem 0;
+  line-height: 1.5;
+}
+.fs2-section li textarea {
+  margin-top: 0.45rem;
+}
+.fs2-section > textarea {
+  margin-top: 0.45rem;
+}
+.fs2-section .objectives {
+  padding: 1.05rem 1.25rem;
+  margin: 1rem 0 1.15rem;
+}
+.fs2-section .objectives p:first-child { margin-top: 0; }
+.fs2-section .objectives p:last-child { margin-bottom: 0; }
+.fs2-section .evidence-area {
+  margin: 1.15rem 0 1.25rem;
+}
+.fs2-section .matrix,
+.fs2-section .checklist {
+  margin: 0.85rem 0 1.25rem;
+}

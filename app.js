@@ -174,48 +174,80 @@ document.querySelectorAll('.evidence-area').forEach(area => {
   }
   if (!Array.isArray(data[key])) data[key] = [];
 
+  const SLOTS = ['slot-a','slot-b','slot-c','slot-e1','slot-f','slot-e2','slot-g','slot-h','slot-e3','slot-k','slot-l','slot-m','slot-e4','slot-circle'];
+
   function showPreview() {
+    while (data[key].length < SLOTS.length) data[key].push(null);
     preview.innerHTML = '';
-    data[key].forEach((item, index) => {
+    SLOTS.forEach((slotName, index) => {
+      const item = data[key][index];
       const wrap = document.createElement('div');
-      wrap.className = 'media-item';
-      if (item.type === 'video') {
+      wrap.className = 'collage-slot ' + slotName + (slotName === 'slot-circle' ? ' is-circle' : '');
+      if (item && item.type === 'video') {
         wrap.innerHTML = `<video src="${item.src}" controls></video>`;
-      } else {
+      } else if (item && item.src) {
         wrap.innerHTML = `<img src="${item.src}" alt="${item.name || 'Photo'}">`;
       }
+      const actions = document.createElement('div');
+      actions.className = 'slot-actions';
+      const add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'btn btn-outline slot-add';
+      add.textContent = item && item.src ? 'Replace' : 'Add';
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'image/*,video/*';
+      fileInput.hidden = true;
+      add.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const isVideo = file.type.startsWith('video') || /\.(mp4|mov|webm|mkv)$/i.test(file.name);
+          data[key][index] = { type: isVideo ? 'video' : 'image', src: reader.result, name: file.name };
+          try { saveData(data); }
+          catch (e) { alert('That photo is too large to save in this browser. Try a smaller file.'); }
+          showPreview();
+        };
+        reader.readAsDataURL(file);
+      });
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'btn btn-outline remove-evidence-btn';
       remove.textContent = 'Remove';
       remove.addEventListener('click', () => {
-        data[key].splice(index, 1);
+        data[key][index] = null;
         saveData(data);
         showPreview();
       });
-      wrap.appendChild(remove);
+      actions.appendChild(add);
+      actions.appendChild(remove);
+      actions.appendChild(fileInput);
+      wrap.appendChild(actions);
       preview.appendChild(wrap);
     });
   }
 
   showPreview();
-  btn.addEventListener('click', () => input.click());
+    if (btn) btn.addEventListener('click', () => input.click());
   input.addEventListener('change', () => {
     const files = Array.from(input.files || []);
     if (!files.length) return;
     let pending = files.length;
+    let cursor = 0;
     files.forEach(file => {
       const reader = new FileReader();
       reader.onload = () => {
         const isVideo = file.type.startsWith('video') || /\.(mp4|mov|webm|mkv)$/i.test(file.name);
-        data[key].push({ type: isVideo ? 'video' : 'image', src: reader.result, name: file.name });
+        const item = { type: isVideo ? 'video' : 'image', src: reader.result, name: file.name };
+        while (cursor < data[key].length && data[key][cursor]) cursor += 1;
+        if (cursor < SLOTS.length) data[key][cursor] = item;
+        cursor += 1;
         pending -= 1;
         if (pending === 0) {
-          try {
-            saveData(data);
-          } catch (e) {
-            alert('Those files are too large to save in this browser. Try fewer or smaller files.');
-          }
+          try { saveData(data); }
+          catch (e) { alert('Those files are too large to save in this browser. Try fewer or smaller files.'); }
           showPreview();
           input.value = '';
         }

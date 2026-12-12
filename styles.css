@@ -206,6 +206,14 @@ h4 {
   vertical-align: top;
 }
 
+.matrix td.time-col {
+  min-width: 8.6rem;
+  width: 8.6rem;
+}
+input.time-cell {
+  min-width: 7.8rem;
+}
+
 .checklist tr:nth-child(even),
 .matrix tr:nth-child(even) {
   background: #fafbfc;
@@ -233,8 +241,9 @@ select:focus {
 }
 
 textarea {
-  min-height: 80px;
-  resize: vertical;
+select.level-high { background: #d4edda; border-color: #8fd19e; }
+select.level-moderate { background: #fff3cd; border-color: #e6c35c; }
+select.level-low { background: #f8d7da; border-color: #f1aeb5; }
 }
 
 .yesno-cell.yes-bg,
@@ -257,6 +266,36 @@ textarea {
   border: 1px solid var(--gray-border);
   border-radius: 6px;
   margin-top: 0.4rem;
+}
+
+.media-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+.media-item {
+  width: 180px;
+}
+.media-item img,
+.media-item video {
+  display: block;
+  width: 180px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--gray-border);
+  background: #f4f8fc;
+}
+.media-name {
+  margin: 0.3rem 0 0.2rem;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  word-break: break-all;
+}
+.remove-media-btn {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
 }
 
 .yesno label {
@@ -316,7 +355,6 @@ textarea {
   opacity: 1;
 }
 
-/* Calendar */
 #calendar {
   background: transparent;
   border: none;
@@ -687,12 +725,16 @@ body.fs2 .dash-photo {
   font-size: 1.1rem;
 }
 .answer-card {
-  background: white;
-  border: 1px solid var(--gray-border);
+  background: #e7f3fb;
+  border: 1px solid #c9e3f5;
   border-radius: 8px;
   padding: 0.8rem 1rem;
-  margin: 0.6rem 0;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  margin: 0.55rem 0 0.8rem;
+  box-shadow: none;
+}
+body.fs2 .answer-card {
+  background: #e6f5f3;
+  border-color: #c5e4e1;
 }
 .section-answers {
   margin: 0.8rem 0 1.2rem 0;

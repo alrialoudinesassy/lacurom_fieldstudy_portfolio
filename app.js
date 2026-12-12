@@ -17,7 +17,6 @@ function saveData(data) {
 
 let data = loadData();
 
-// Drop the old sample answers so a test starts blank. Real answers are left alone.
 const sampleAnswers = {
   'u1-notes': 'Sample note: Observation is the foundation of Field Study 1. I learned to focus on environment, learners, and teachers with purpose and intentionality.',
   'u2-gate-notes': 'There are separate pedestrian walkways away from the main vehicle entrance.',
@@ -36,7 +35,6 @@ if (clearedSample && data['u2-gate-status'] === 'Yes' && data['u2-gate-notes'] =
 }
 if (clearedSample) saveData(data);
 
-// Load official answers from answers.json (for public viewing on Netlify)
 async function loadOfficialAnswers() {
   try {
     const res = await fetch('./answers.json');
@@ -44,7 +42,7 @@ async function loadOfficialAnswers() {
       const official = await res.json();
       if (!official || typeof official !== 'object' || !Object.keys(official).length) return;
       data = { ...data, ...official };
-      saveData(data); // keep local copy
+      saveData(data);
       document.querySelectorAll('.autosave').forEach(el => {
         const key = el.dataset.key;
         if (data[key] !== undefined) el.value = data[key];
@@ -53,12 +51,9 @@ async function loadOfficialAnswers() {
       updateProgress();
       renderSubmittedAnswers();
     }
-  } catch (e) {
-    // answers.json not present or failed — ignore
-  }
+  } catch (e) {}
 }
 
-// Navigation
 function showSection(id) {
   document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -80,19 +75,25 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => showSection(btn.dataset.section));
 });
 
-// FS mode based on current page
 const currentMode = location.pathname.includes('fs2') ? 'fs2' : 'fs1';
 if (currentMode === 'fs2') document.body.classList.add('fs2');
 
-// Auto-save for textareas, inputs, selects
 document.querySelectorAll('.autosave').forEach(el => {
   const key = el.dataset.key;
   if (data[key] !== undefined) {
     el.value = data[key];
+    if (el.tagName === 'SELECT' && el.value !== String(data[key])) {
+      const saved = String(data[key]).toLowerCase();
+      if (saved.includes('summative')) el.value = 'Summative';
+      else if (saved.includes('formative')) el.value = 'Formative';
+      else if (saved.includes('none')) el.value = 'None';
+      if (el.value) data[key] = el.value;
+    }
   }
   const saveField = () => {
     data[key] = el.value;
     saveData(data);
+    colorLevel(el);
     const status = el.parentElement.querySelector('.save-status') || document.getElementById('save-' + key.split('-')[0]);
     if (status) {
       status.classList.add('show');
@@ -102,10 +103,20 @@ document.querySelectorAll('.autosave').forEach(el => {
     renderSubmittedAnswers();
   };
   el.addEventListener('input', saveField);
-  if (el.tagName === 'SELECT') el.addEventListener('change', saveField);
+  if (el.tagName === 'SELECT') {
+    colorLevel(el);
+    el.addEventListener('change', saveField);
+  }
 });
 
-// Yes/No cells
+function colorLevel(el) {
+  if (!el || el.tagName !== 'SELECT') return;
+  el.classList.remove('level-high', 'level-moderate', 'level-low');
+  if (el.value === 'High') el.classList.add('level-high');
+  if (el.value === 'Moderate') el.classList.add('level-moderate');
+  if (el.value === 'Low') el.classList.add('level-low');
+}
+
 function createYesNo(key) {
   const val = data[key] || '';
   return `
@@ -149,43 +160,64 @@ function bindYesNo(cell) {
 
 document.querySelectorAll('.yesno-cell').forEach(bindYesNo);
 
-// Evidence photo upload for checklists
 document.querySelectorAll('.evidence-area').forEach(area => {
   const btn = area.querySelector('.add-evidence-btn');
   const input = area.querySelector('.evidence-input');
   const preview = area.querySelector('.evidence-preview');
   const key = 'evidence-' + area.dataset.evidence;
+  if (typeof data[key] === 'string' && data[key]) {
+    data[key] = [{ type: 'image', src: data[key], name: 'Photo' }];
+  }
+  if (!Array.isArray(data[key])) data[key] = [];
 
   function showPreview() {
-    if (data[key]) {
-      preview.innerHTML = `
-        <img src="${data[key]}" alt="Evidence" style="max-width:200px; border-radius:6px; margin-top:0.5rem;">
-        <button type="button" class="btn btn-outline remove-evidence-btn" style="margin-top:0.4rem; font-size:0.85rem;">Remove Photo</button>
-      `;
-      preview.querySelector('.remove-evidence-btn').addEventListener('click', () => {
-        delete data[key];
+    preview.innerHTML = '';
+    data[key].forEach((item, index) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'media-item';
+      if (item.type === 'video') {
+        wrap.innerHTML = `<video src="${item.src}" controls></video>`;
+      } else {
+        wrap.innerHTML = `<img src="${item.src}" alt="${item.name || 'Photo'}">`;
+      }
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'btn btn-outline remove-evidence-btn';
+      remove.textContent = 'Remove';
+      remove.addEventListener('click', () => {
+        data[key].splice(index, 1);
         saveData(data);
-        preview.innerHTML = '';
-        input.value = '';
+        showPreview();
       });
-    } else {
-      preview.innerHTML = '';
-    }
+      wrap.appendChild(remove);
+      preview.appendChild(wrap);
+    });
   }
 
   showPreview();
-
   btn.addEventListener('click', () => input.click());
   input.addEventListener('change', () => {
-    const file = input.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      data[key] = reader.result;
-      saveData(data);
-      showPreview();
-    };
-    reader.readAsDataURL(file);
+    const files = Array.from(input.files || []);
+    if (!files.length) return;
+    let pending = files.length;
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const isVideo = file.type.startsWith('video') || /\.(mp4|mov|webm|mkv)$/i.test(file.name);
+        data[key].push({ type: isVideo ? 'video' : 'image', src: reader.result, name: file.name });
+        pending -= 1;
+        if (pending === 0) {
+          try {
+            saveData(data);
+          } catch (e) {
+            alert('Those files are too large to save in this browser. Try fewer or smaller files.');
+          }
+          showPreview();
+          input.value = '';
+        }
+      };
+      reader.readAsDataURL(file);
+    });
   });
 });
 
@@ -270,7 +302,7 @@ function renderCalendar() {
 }
 
 function openNote(dateStr, title, prefix = '') {
-  currentNoteDate = dateStr;
+    currentNoteDate = dateStr;
   currentNotePrefix = prefix;
   document.getElementById('modal-date-title').textContent = title;
   document.getElementById('modal-note').value = data[prefix + 'note-' + dateStr] || '';
@@ -349,58 +381,32 @@ function renderSubmittedAnswers(unitId) {
   units.forEach(uid => {
     const section = document.getElementById(uid);
     if (!section) return;
+
     section.querySelectorAll('.inline-answer, .section-reactions').forEach(el => el.remove());
-    const headings = section.querySelectorAll('h3');
-    headings.forEach((heading, idx) => {
-      const fields = [];
-      let node = heading.nextElementSibling;
-      while (node && node.tagName !== 'H3') {
-        node.querySelectorAll?.('.autosave, .yesno-cell').forEach(el => fields.push(el));
-        node = node.nextElementSibling;
-      }
-      if (fields.length === 0) return;
-      const wrapper = document.createElement('div');
-      wrapper.className = 'section-answers';
-      let hasAnswers = false;
-      fields.forEach(el => {
-        const key = el.dataset.key;
-        if (!key || !data[key] || String(data[key]).trim() === '') return;
-        hasAnswers = true;
-        let label = key;
-        const parent = el.closest('li, tr, p, div');
-        if (parent) {
-          const strong = parent.querySelector('strong');
-          if (strong) label = strong.textContent.replace(/:$/, '').trim();
-          else if (el.closest('td')?.previousElementSibling) {
-            label = el.closest('td').previousElementSibling.textContent.trim() || label;
-          }
-        }
-        const value = String(data[key]).replace(/</g, '<').replace(/>/g, '>');
-        const card = document.createElement('div');
-        card.className = 'inline-answer answer-card';
-        card.innerHTML = `<strong>${label}</strong><p>${value}</p>`;
-        wrapper.appendChild(card);
-      });
-      if (hasAnswers) {
-        const sectionKey = uid + '-section-' + idx;
-        const reactions = getReactions(sectionKey);
-        const reactDiv = document.createElement('div');
-        reactDiv.className = 'section-reactions';
-        reactDiv.innerHTML = `
+
+    section.querySelectorAll('.autosave, .yesno-cell').forEach(el => {
+      if (el.closest('.checklist')) return;
+      const key = el.dataset.key;
+      if (!key || data[key] == null || typeof data[key] === 'object' || String(data[key]).trim() === '') return;
+
+      const value = String(data[key]).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const answerKey = uid + '-answer-' + key;
+      const reactions = getReactions(answerKey);
+      const card = document.createElement('div');
+      card.className = 'inline-answer answer-card';
+      card.innerHTML = `
+        <strong>Collection of Answers</strong>
+        <p>${value}</p>
+        <div class="section-reactions">
           <div class="reactions">
-            <button class="reaction-btn ${reactions.insightful ? 'active' : ''}" onclick="react('${sectionKey}','insightful')">👍 Insightful</button>
-            <button class="reaction-btn ${reactions.good ? 'active' : ''}" onclick="react('${sectionKey}','good')">💡 Good point</button>
-            <button class="reaction-btn ${reactions.question ? 'active' : ''}" onclick="react('${sectionKey}','question')">❓ Question</button>
+            <button class="reaction-btn ${reactions.insightful ? 'active' : ''}" onclick="react('${answerKey}','insightful')">👍 Insightful</button>
+            <button class="reaction-btn ${reactions.good ? 'active' : ''}" onclick="react('${answerKey}','good')">💡 Good point</button>
+            <button class="reaction-btn ${reactions.question ? 'active' : ''}" onclick="react('${answerKey}','question')">❓ Question</button>
           </div>
-        `;
-        wrapper.appendChild(reactDiv);
-        const nextHeading = headings[idx + 1];
-        if (nextHeading) {
-          nextHeading.parentNode.insertBefore(wrapper, nextHeading);
-        } else {
-          heading.parentNode.appendChild(wrapper);
-        }
-      }
+        </div>
+      `;
+      if (el.tagName === 'TD') el.appendChild(card);
+      else el.insertAdjacentElement('afterend', card);
     });
   });
 }

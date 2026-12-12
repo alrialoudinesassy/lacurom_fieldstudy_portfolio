@@ -36,8 +36,7 @@
   </nav>
 
   <main>
-    <!-- HOME -->
-        <section id="home" class="active dash-home">
+    <section id="home" class="active dash-home">
       <div class="dash-hero home-hero">
         <span class="dash-badge">Field Study 1</span>
         <h2>Your classroom observations, in one place</h2>
@@ -58,7 +57,7 @@
         <div class="dash-photo" role="img" aria-label="Dashboard photo"></div>
         <div>
           <h3>Your workbook</h3>
-          <p>Start with a unit, check the calendar, or review what you have already written. The photo area uses <strong>dashboard-bg.png</strong> when you add that file beside this page.</p>
+          <p>Start with a unit, check the calendar, or review what you have already written.</p>
           <button class="btn" onclick="showSection('calendar')">Open Calendar</button>
           <button class="btn btn-outline" onclick="showSection('portfolio')">My Portfolio</button>
         </div>
@@ -77,8 +76,7 @@
       </div>
     </section>
 
-    <!-- CALENDAR -->
-        <section id="calendar">
+    <section id="calendar">
       <div class="cal-poster">
         <div class="cal-banner">
           <h2 class="cal-title">Field Study Calendar 2026–2027</h2>
@@ -89,7 +87,6 @@
       </div>
     </section>
 
-       <!-- UNIT 1 -->
     <section id="unit1" class="unit-feed">
       <h2 class="unit-title">UNIT 1: Overview of Field Study 1</h2>
       <div class="submitted-answers" id="answers-unit1"></div>
@@ -157,11 +154,13 @@
             <li><strong>Learners</strong> – whose growth and development, characteristics and diversity influence how they interact, how they respond to teaching, shown in their on-task and off-task behaviour.</li>
             <li><strong>Teachers</strong> – who are the guide and facilitators, managers of learning, the techniques they use, their philosophy of education, their personal and professional characteristics that influence their teaching and learning strategies.</li>
           </ol>
+
           <h4>Before and During Observation</h4>
           <p><em>Remember: OBSERVING IS NOT SIMPLY SEEING OR LOOKING. A skilled observer learns with purpose, focus and intentionality.</em></p>
           <p><strong>PURPOSE.</strong> Have a clear understanding of the intended outcome of the activity. You are a non-participant. You remain unobtrusive. Try not to cause any unintended effect in one of the major objects of observation.</p>
           <p><strong>FOCUS.</strong> You will be overwhelmed by many things on what’s going on during observation. When your purpose is clear, it is easier to tune in and select what to observe. When you specify your focus, you can pay close attention to details. Make your observation multi-sensorial. Use your senses. Look closely. Listen intently. Note the smell of the surroundings, even the teachers and learners (discreetly, of course).</p>
           <p><strong>INTENTIONALITY.</strong> You are guided by your purpose of how you will go about your observation. Vital here is clearly knowing you will record and document your observations.</p>
+
           <h4>Suggested strategies on how to record and document efficiently:</h4>
           <ul>
             <li>Use tables/matrices, checklist that you can fill out with data as you are observing.</li>
@@ -175,9 +174,11 @@
             <li>Use audio or video gadget/equipment to record data with permission from the teacher and the learner/s. Some schools require parental consent.</li>
             <li>Takes pictures with permission as well.</li>
           </ul>
+
           <h4>After Observation</h4>
           <p>After collecting the needed data, you are ready to analyze the data. Be guided with the analysis questions. Be objective and non-judgemental. It is vital to be aware of your own biases that may affect your analysis.</p>
           <p>After analysis, you must reflect what you have learned from your observation. Ponder and contemplate and derive insights on how the experience connects to you. Express how your perspectives have been reinforced or have been changed. Share how your FS experience links to your future role as a teacher.</p>
+
           <div class="feed-steps">
             <p><strong>OBSERVE.</strong> I shall look and see and listen and hear. I should be able to record what I see and hear.</p>
             <p><strong>ANALYZE.</strong> I shall examine closely what I observed, relate it to the theories, principles and concepts that I already know.</p>
@@ -195,7 +196,6 @@
       </article>
     </section>
 
-    <!-- UNIT 2 -->
     <section id="unit2">
       <h2 class="unit-title">UNIT 2: THE SCHOOL ENVIRONMENT AND LEARNER</h2>
       <div class="submitted-answers" id="answers-unit2"></div>
@@ -266,10 +266,9 @@
           </tr>
         </tbody>
       </table>
-
       <div class="evidence-area" data-evidence="u2-checklist">
         <button type="button" class="btn btn-outline add-evidence-btn">Add Evidence (Photo)</button>
-        <input type="file" accept="image/*" class="evidence-input" style="display:none;">
+        <input type="file" class="evidence-input" accept="image/*,video/*,.png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif,.tif,.tiff,.svg,.avif,.mp4,.mov,.webm,.mkv" multiple style="display:none;">
         <div class="evidence-preview"></div>
       </div>
 
@@ -298,21 +297,9 @@
         <li><strong>Overstimulation vs. Under stimulation:</strong> Look at the walls. Are they overcrowded with colorful materials that distract the children, or do they offer balanced, meaningful instructional support? Write your thoughts.<br>
           <textarea class="autosave" data-key="u2-stim" placeholder="Your analysis..."></textarea></li>
       </ol>
-
-      <h3>D. PORTFOLIO REFLECTION PAPER PROMPT</h3>
-      <div class="portfolio-item">
-        <strong>Reflections on the Learning Environment of Key Stage 1 Learners</strong>
-        <p><strong>My Observations:</strong> [Describe the classroom setup you saw. Explicitly mention the layout of the tables, the theme of the bulletin boards, and the specific child-centric facilities available.]</p>
-        <textarea class="autosave" data-key="u2-portfolio-obs" placeholder="Describe what you observed..."></textarea>
-        <p><strong>Theoretical Link:</strong> Identify the theory.</p>
-        <textarea class="autosave" data-key="u2-portfolio-theory" placeholder="Link to theory..."></textarea>
-        <p><strong>My Future Teaching Blueprint:</strong> As a future early childhood teacher, I will design my classroom layout to ....</p>
-        <textarea class="autosave" data-key="u2-portfolio-blueprint" placeholder="Your blueprint..."></textarea>
-      </div>
     </section>
 
-    <!-- UNIT 3 -->
-    <section id="unit3">
+        <section id="unit3">
       <h2 class="unit-title">UNIT 3: Learner’s Characteristics & Development</h2>
       <div class="submitted-answers" id="answers-unit3"></div>
       <div class="unit-actions">
@@ -365,10 +352,9 @@
           </tr>
         </tbody>
       </table>
-
       <div class="evidence-area" data-evidence="u3-checklist">
         <button type="button" class="btn btn-outline add-evidence-btn">Add Evidence (Photo)</button>
-        <input type="file" accept="image/*" class="evidence-input" style="display:none;">
+        <input type="file" class="evidence-input" accept="image/*,video/*,.png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif,.tif,.tiff,.svg,.avif,.mp4,.mov,.webm,.mkv" multiple style="display:none;">
         <div class="evidence-preview"></div>
       </div>
 
@@ -402,20 +388,8 @@
         <li><strong>Urie Bronfenbrenner’s Ecological Systems:</strong> How do the child's home life hints (mentioned in class) or immediate school peer relationships affect their classroom behavior?<br>
           <textarea class="autosave" data-key="u3-bronfen"></textarea></li>
       </ol>
-
-      <h3>E. PORTFOLIO REFLECTION PAPER PROMPT</h3>
-      <div class="portfolio-item">
-        <strong>Reflections on the Learning Environment of Key Stage 1 Learners</strong>
-        <p><strong>My Observations:</strong></p>
-        <textarea class="autosave" data-key="u3-port-obs"></textarea>
-        <p><strong>Theoretical Link:</strong></p>
-        <textarea class="autosave" data-key="u3-port-theory"></textarea>
-        <p><strong>My Future Teaching Blueprint:</strong> As a future early childhood teacher, I will design my classroom layout to ....</p>
-        <textarea class="autosave" data-key="u3-port-blue"></textarea>
-      </div>
     </section>
 
-    <!-- UNIT 4 -->
     <section id="unit4">
       <h2 class="unit-title">UNIT 4: Classroom Management and Routines</h2>
       <div class="submitted-answers" id="answers-unit4"></div>
@@ -498,20 +472,8 @@
         <li><strong>Clarity of Procedures:</strong> Did transitions feel chaotic or smooth? If a transition failed, was it due to vague instructions or a lack of an established routine?<br>
           <textarea class="autosave" data-key="u4-clarity"></textarea></li>
       </ol>
-
-      <h3>D. PORTFOLIO REFLECTION PAPER PROMPT</h3>
-      <div class="portfolio-item">
-        <strong>Reflections on the Learning Environment of Key Stage 1 Learners</strong>
-        <p><strong>My Observations:</strong></p>
-        <textarea class="autosave" data-key="u4-port-obs"></textarea>
-        <p><strong>Theoretical Link:</strong></p>
-        <textarea class="autosave" data-key="u4-port-theory"></textarea>
-        <p><strong>My Future Teaching Blueprint:</strong> As a future early childhood teacher, I will design my classroom layout to ....</p>
-        <textarea class="autosave" data-key="u4-port-blue"></textarea>
-      </div>
     </section>
 
-    <!-- UNIT 5 -->
     <section id="unit5">
       <h2 class="unit-title">UNIT 5: Teacher’s Pedagogical Approaches</h2>
       <div class="submitted-answers" id="answers-unit5"></div>
@@ -606,31 +568,8 @@
         <p>As a future primary school educator, I will shape my instructional methods using these core strategies:</p>
         <textarea class="autosave" data-key="u5-port-strat"></textarea>
       </div>
-
-      <h3>JOURNAL NOTEBOOK ENTRY</h3>
-      <p><em>(This will be submitted every Friday)</em></p>
-      <p><strong>Focus:</strong> The Teacher’s Pedagogical Approaches and Materials in Key Stage 1</p>
-      <p><strong>Date of Observation:</strong> <input type="date" class="autosave" data-key="u5-journal-date" style="max-width:200px; display:inline-block;"></p>
-      <p><strong>Grade Level Observed:</strong> <input type="text" class="autosave" data-key="u5-journal-grade" style="max-width:200px; display:inline-block;"></p>
-      <p><strong>I. The Observation Context (What I Saw)</strong></p>
-      <textarea class="autosave" data-key="u5-j1"></textarea>
-      <p><strong>II. The Critical Analysis (What It Means)</strong></p>
-      <textarea class="autosave" data-key="u5-j2"></textarea>
-      <p><strong>III. Theoretical Grounding (The "Why")</strong></p>
-      <textarea class="autosave" data-key="u5-j3"></textarea>
-      <p><strong>IV. Future Teaching Blueprint (What I Will Do)</strong></p>
-      <p>Action 1: <input type="text" class="autosave" data-key="u5-a1"></p>
-      <p>Action 2: <input type="text" class="autosave" data-key="u5-a2"></p>
-      <p>Action 3: <input type="text" class="autosave" data-key="u5-a3"></p>
-
-      <h4>Tips for Your Journal Entry</h4>
-      <ul>
-        <li><strong>Keep it honest:</strong> If the classroom was hot, crowded, or lacked child-sized toilets, write it down! Documenting how a poor environment hinders learning is just as valuable for your portfolio.</li>
-        <li><strong>Use active verbs:</strong> Instead of saying "The teacher had a nice room," say "The teacher strategically utilized low-level bulletin boards to display student artwork, boosting learner morale."</li>
-      </ul>
     </section>
 
-    <!-- UNIT 6 -->
     <section id="unit6">
       <h2 class="unit-title">UNIT 6: Assessment Practices</h2>
       <div class="submitted-answers" id="answers-unit6"></div>
@@ -660,28 +599,70 @@
         </thead>
         <tbody>
           <tr>
-            <td><input type="text" class="autosave" data-key="u6-t1" placeholder="e.g., 9:00-9:15 AM"></td>
-            <td><textarea class="autosave" data-key="u6-act1" placeholder="E.g., Lectured on structural elements of a short story."></textarea></td>
-            <td><textarea class="autosave" data-key="u6-res1" placeholder="E.g., Listened and took notes in notebooks."></textarea></td>
-            <td><input type="text" class="autosave" data-key="u6-ass1" placeholder="None / Formative / Summative"></td>
+            <td class="time-col"><input type="text" class="autosave time-cell" data-key="u6-t1" value="8:20–8:24"></td>
+            <td><textarea class="autosave" data-key="u6-act1">Greetings and prayer</textarea></td>
+            <td><textarea class="autosave" data-key="u6-res1">Children settled, joined the prayer, followed the start-of-class routine</textarea></td>
+            <td><select class="autosave" data-key="u6-ass1"><option value="">Select...</option><option selected>None</option><option>Formative</option><option>Summative</option></select></td>
           </tr>
           <tr>
-            <td><input type="text" class="autosave" data-key="u6-t2"></td>
-            <td><textarea class="autosave" data-key="u6-act2"></textarea></td>
-            <td><textarea class="autosave" data-key="u6-res2"></textarea></td>
-            <td><input type="text" class="autosave" data-key="u6-ass2"></td>
+            <td class="time-col"><input type="text" class="autosave time-cell" data-key="u6-t2" value="8:25–8:30"></td>
+            <td><textarea class="autosave" data-key="u6-act2">Songs and dance</textarea></td>
+            <td><textarea class="autosave" data-key="u6-res2">Actively sang, danced, and moved</textarea></td>
+            <td><select class="autosave" data-key="u6-ass2"><option value="">Select...</option><option>None</option><option selected>Formative</option><option>Summative</option></select></td>
           </tr>
           <tr>
-            <td><input type="text" class="autosave" data-key="u6-t3"></td>
-            <td><textarea class="autosave" data-key="u6-act3"></textarea></td>
-            <td><textarea class="autosave" data-key="u6-res3"></textarea></td>
-            <td><input type="text" class="autosave" data-key="u6-ass3"></td>
+            <td class="time-col"><input type="text" class="autosave time-cell" data-key="u6-t3" value="8:31–8:39"></td>
+            <td><textarea class="autosave" data-key="u6-act3">Poems</textarea></td>
+            <td><textarea class="autosave" data-key="u6-res3">Recited poems with the teacher</textarea></td>
+            <td><select class="autosave" data-key="u6-ass3"><option value="">Select...</option><option>None</option><option selected>Formative</option><option>Summative</option></select></td>
           </tr>
           <tr>
-            <td><input type="text" class="autosave" data-key="u6-t4"></td>
-            <td><textarea class="autosave" data-key="u6-act4"></textarea></td>
-            <td><textarea class="autosave" data-key="u6-res4"></textarea></td>
-            <td><input type="text" class="autosave" data-key="u6-ass4"></td>
+            <td class="time-col"><input type="text" class="autosave time-cell" data-key="u6-t4" value="8:40–8:52"></td>
+            <td><textarea class="autosave" data-key="u6-act4">Transition and lesson proper on shapes</textarea></td>
+            <td><textarea class="autosave" data-key="u6-res4">Listened, answered questions, and engaged</textarea></td>
+            <td><select class="autosave" data-key="u6-ass4"><option value="">Select...</option><option>None</option><option selected>Formative</option><option>Summative</option></select></td>
+          </tr>
+          <tr>
+            <td class="time-col"><input type="text" class="autosave time-cell" data-key="u6-t5" value="8:53–9:32"></td>
+            <td><textarea class="autosave" data-key="u6-act5">Book activity on shapes</textarea></td>
+            <td><textarea class="autosave" data-key="u6-res5">Worked on the book activity independently or with light support</textarea></td>
+            <td><select class="autosave" data-key="u6-ass5"><option value="">Select...</option><option>None</option><option>Formative</option><option>Summative</option></select></td>
+          </tr>
+          <tr>
+            <td class="time-col"><input type="text" class="autosave time-cell" data-key="u6-t6" value="9:33–9:40"></td>
+            <td><textarea class="autosave" data-key="u6-act6">Finished activity and prepared for snack</textarea></td>
+            <td><textarea class="autosave" data-key="u6-res6">Put materials away and got ready for snack</textarea></td>
+            <td><select class="autosave" data-key="u6-ass6"><option value="">Select...</option><option>None</option><option>Formative</option><option>Summative</option></select></td>
+          </tr>
+          <tr>
+            <td class="time-col"><input type="text" class="autosave time-cell" data-key="u6-t7" value="9:41–10:05"></td>
+            <td><textarea class="autosave" data-key="u6-act7">Snack time</textarea></td>
+            <td><textarea class="autosave" data-key="u6-res7">Ate snacks and interacted with peers</textarea></td>
+            <td><select class="autosave" data-key="u6-ass7"><option value="">Select...</option><option>None</option><option>Formative</option><option>Summative</option></select></td>
+          </tr>
+          <tr>
+            <td class="time-col"><input type="text" class="autosave time-cell" data-key="u6-t8" value="10:06–10:28"></td>
+            <td><textarea class="autosave" data-key="u6-act8">Next lesson on lines</textarea></td>
+            <td><textarea class="autosave" data-key="u6-res8">Listened, answered questions, and participated</textarea></td>
+            <td><select class="autosave" data-key="u6-ass8"><option value="">Select...</option><option>None</option><option>Formative</option><option>Summative</option></select></td>
+          </tr>
+          <tr>
+            <td class="time-col"><input type="text" class="autosave time-cell" data-key="u6-t9" value="10:29–10:45"></td>
+            <td><textarea class="autosave" data-key="u6-act9">Activity number 2 in the book</textarea></td>
+            <td><textarea class="autosave" data-key="u6-res9">Completed the second book activity</textarea></td>
+            <td><select class="autosave" data-key="u6-ass9"><option value="">Select...</option><option>None</option><option>Formative</option><option>Summative</option></select></td>
+          </tr>
+          <tr>
+            <td class="time-col"><input type="text" class="autosave time-cell" data-key="u6-t10" value="10:46–10:52"></td>
+            <td><textarea class="autosave" data-key="u6-act10">Finished activity 2, prepared to go home, goodbye song, and greetings</textarea></td>
+            <td><textarea class="autosave" data-key="u6-res10">Packed up, sang the goodbye song, followed the end-of-class routine</textarea></td>
+            <td><select class="autosave" data-key="u6-ass10"><option value="">Select...</option><option>None</option><option>Formative</option><option>Summative</option></select></td>
+          </tr>
+          <tr>
+            <td class="time-col"><input type="text" class="autosave time-cell" data-key="u6-t11" value="10:53–11:00"></td>
+            <td><textarea class="autosave" data-key="u6-act11">Line-up and going home</textarea></td>
+            <td><textarea class="autosave" data-key="u6-res11">Lined up and left with the teacher/parents/guardians</textarea></td>
+            <td><select class="autosave" data-key="u6-ass11"><option value="">Select...</option><option>None</option><option>Formative</option><option>Summative</option></select></td>
           </tr>
         </tbody>
       </table>
@@ -711,7 +692,6 @@
       </div>
     </section>
 
-    <!-- PORTFOLIO -->
     <section id="portfolio">
       <h2 class="unit-title">📁 My Portfolio & Progress</h2>
       <p>All your filled reflections and notes are automatically saved. Use the buttons below to review or export.</p>
@@ -723,7 +703,6 @@
     </section>
   </main>
 
-  <!-- Date Note Modal -->
   <div class="note-modal" id="note-modal">
     <div class="modal-content">
       <h3 id="modal-date-title">Note for Date</h3>
@@ -744,18 +723,13 @@
     Progress is saved locally in your browser. Clear data or switch browsers/devices will reset it.
   </footer>
 
-  <!-- Reveal overlay -->
   <div id="reveal-overlay" class="reveal-overlay">
     <div class="reveal-text">Alria’s Answers</div>
   </div>
 
-  <!-- Floating progress -->
   <div id="float-progress" class="float-progress">Viewed 0/6</div>
-
-  <!-- Confetti container -->
   <div id="confetti-container" class="confetti-container"></div>
 
-  <!-- Netlify Form for notes (works on Netlify) -->
   <form name="unit-notes" netlify hidden>
     <input type="text" name="unit">
     <textarea name="note"></textarea>
@@ -764,3 +738,4 @@
   <script src="app.js"></script>
 </body>
 </html>
+

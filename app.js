@@ -261,6 +261,7 @@ document.querySelectorAll('.evidence-area').forEach(area => {
   const btn = area.querySelector('.add-evidence-btn');
   const input = area.querySelector('.evidence-input');
   const preview = area.querySelector('.evidence-preview');
+  if (!input || !preview) return;
   const key = 'evidence-' + area.dataset.evidence;
   if (typeof data[key] === 'string' && data[key]) {
     data[key] = [{ type: 'image', src: data[key], name: 'Photo' }];

@@ -594,10 +594,9 @@ function renderPortfolioSummary() {
   const container = document.getElementById('portfolio-summary');
   const keys = Object.keys(data).filter(k => k.startsWith('u') && data[k] && data[k].toString().trim());
   if (keys.length === 0) {
-    container.innerHTML = '<p>No entries yet. Start filling units to see your portfolio grow.</p>';
-    return;
+    container.innerHTML = '<p>No entries yet. Start filling units to see my portfolio grow.</p>';
   }
-  let html = '<p>You have filled content in the following areas:</p><ul>';
+  let html = '<p>I have filled content in the following areas:</p><ul>';
   const units = {};
   keys.forEach(k => {
     const unit = k.split('-')[0].toUpperCase();
@@ -641,13 +640,15 @@ function renderSubmittedAnswers(unitId) {
       if (!key || data[key] == null || typeof data[key] === 'object' || String(data[key]).trim() === '') return;
       const answerKey = uid + '-answer-' + key;
       const reactions = getReactions(answerKey);
+            const questions = getQuestions(answerKey);
+      const qFlag = questions.length ? `<span class="question-flag">${questions.length}</span>` : '';
       const row = document.createElement('div');
       row.className = 'section-reactions';
       row.innerHTML = `
         <div class="reactions">
           <button class="reaction-btn ${reactions.insightful ? 'active' : ''}" onclick="react('${answerKey}','insightful')">👍 Insightful</button>
           <button class="reaction-btn ${reactions.good ? 'active' : ''}" onclick="react('${answerKey}','good')">💡 Good point</button>
-          <button class="reaction-btn ${reactions.question ? 'active' : ''}" onclick="react('${answerKey}','question')">❓ Question</button>
+          <button class="reaction-btn question-btn" onclick="openQuestionChat('${answerKey}')">${qFlag}❓ Question</button>
         </div>
       `;
       if (el.tagName === 'TD') el.appendChild(row);
@@ -729,6 +730,59 @@ function react(key, type) {
   all[key][type] = !all[key][type];
   localStorage.setItem(REACTION_KEY, JSON.stringify(all));
   renderSubmittedAnswers();
+}
+
+const QUESTION_KEY = 'wvsu_fs_questions';
+let questionTarget = '';
+
+function getQuestions(key) {
+  try {
+    const all = JSON.parse(localStorage.getItem(QUESTION_KEY)) || {};
+    return Array.isArray(all[key]) ? all[key] : [];
+  } catch { return []; }
+}
+
+function openQuestionChat(key) {
+  questionTarget = key;
+  let modal = document.getElementById('question-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'note-modal';
+    modal.id = 'question-modal';
+    modal.innerHTML = `
+      <div class="modal-content question-chat">
+        <h3>Question</h3>
+        <div id="question-list"></div>
+        <textarea id="question-input" placeholder="Type a question..."></textarea>
+        <div>
+          <button type="button" class="btn" id="question-save">Save</button>
+          <button type="button" class="btn btn-outline" id="question-close">Close</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', (e) => {
+      if (e.target.id === 'question-modal') modal.classList.remove('show');
+    });
+    document.getElementById('question-close').addEventListener('click', () => modal.classList.remove('show'));
+    document.getElementById('question-save').addEventListener('click', () => {
+      const input = document.getElementById('question-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const all = JSON.parse(localStorage.getItem(QUESTION_KEY) || '{}');
+      if (!Array.isArray(all[questionTarget])) all[questionTarget] = [];
+      all[questionTarget].push(text);
+      localStorage.setItem(QUESTION_KEY, JSON.stringify(all));
+      modal.classList.remove('show');
+      renderSubmittedAnswers();
+    });
+  }
+  const list = document.getElementById('question-list');
+  const saved = getQuestions(key);
+  list.innerHTML = saved.map(q => `<div class="question-bubble">${String(q).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</div>`).join('') || '<p class="answer-empty">No questions yet.</p>';
+  document.getElementById('question-input').value = '';
+  modal.classList.add('show');
+  document.getElementById('question-input').focus();
 }
 
 document.getElementById('theme-toggle')?.addEventListener('click', () => {

@@ -60,8 +60,8 @@
       <div class="dash-welcome">
         <div class="dash-photo" role="img" aria-label="Dashboard photo"></div>
         <div>
-          <h3>Your workbook</h3>
-          <p>Start with a unit, check the calendar, or review what you have already written.</p>
+          <h3>My workbook</h3>
+          <p>Start with a unit, check the calendar, or review what I have already written.</p>
           <button class="btn" onclick="showSection('calendar')">Open Calendar</button>
           <button class="btn btn-outline" onclick="showSection('portfolio')">My Portfolio</button>
         </div>
@@ -93,7 +93,6 @@
 
     <section id="unit1" class="unit-feed">
       <h2 class="unit-title">UNIT 1: Overview of Field Study 1</h2>
-      <div class="submitted-answers" id="answers-unit1"></div>
       <div class="unit-actions">
         <button class="btn btn-outline" onclick="markReviewed('unit1')">Mark as Reviewed</button>
         <button class="btn btn-outline" onclick="copyUnitAnswers('unit1')">Copy Answers</button>
@@ -188,14 +187,6 @@
             <p><strong>ANALYZE.</strong> I shall examine closely what I observed, relate it to the theories, principles and concepts that I already know.</p>
             <p><strong>REFLECT.</strong> I shall think deeply of what I have observed, connect it to my past experiences, present undertakings and future goals and plans as a teacher.</p>
           </div>
-        </div>
-      </article>
-
-      <article class="feed-card">
-        <h3>My Notes on Unit 1</h3>
-        <div class="feed-body">
-          <textarea class="autosave" data-key="u1-notes" placeholder="Write your personal notes, insights, or questions about Unit 1..."></textarea>
-          <span class="save-status" id="save-u1">Saved</span>
         </div>
       </article>
     </section>
@@ -457,7 +448,7 @@
         <input type="file" class="evidence-input" accept="image/*,video/*,.png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif,.tif,.tiff,.svg,.avif,.mp4,.mov,.webm,.mkv" multiple style="display:none;">
         <div class="evidence-preview"></div>
       </div>
-      
+
       <h3>B. DISCIPLINE AND REINFORCEMENT MATRIX</h3>
       <ul>
         <li><strong>Visual Rules:</strong> Are classroom rules posted using clear, simple words paired with pictures/emojis? Rules are posted but not in the developmentally appropriate height (e.g., too high).<br>
@@ -697,7 +688,7 @@
 
     <section id="portfolio">
       <h2 class="unit-title">📁 My Portfolio & Progress</h2>
-      <p>All your filled reflections and notes are automatically saved. Use the buttons below to review or export.</p>
+      <p>All my filled reflections and notes are automatically saved. Use the buttons below to review or export.</p>
       <div id="portfolio-summary"></div>
       <div style="margin-top:1.5rem;">
         <button class="btn" onclick="exportData()">Download My Data</button>

@@ -1018,6 +1018,34 @@ body.reading-mode section { box-shadow: none; border: none; }
   background: var(--wvsu-gold-light);
   border-color: var(--wvsu-gold);
 }
+
+.question-btn { position: relative; }
+.question-flag {
+  position: absolute;
+  top: -8px;
+  right: 4px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 0.65rem;
+  line-height: 14px;
+  text-align: center;
+  font-weight: 700;
+}
+.question-chat h3 { margin-top: 0; }
+.question-bubble {
+  background: #f8fafc;
+  border: 1px solid var(--gray-border);
+  border-radius: 10px;
+  padding: 0.45rem 0.7rem;
+  margin: 0.35rem 0;
+  font-size: 0.9rem;
+}
+#question-list { max-height: 180px; overflow: auto; margin-bottom: 0.6rem; }
+
 body.dark .reaction-btn { background: #3a4155; color: white; }
 
 .dashboard {

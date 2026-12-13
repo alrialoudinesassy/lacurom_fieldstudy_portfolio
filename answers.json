@@ -240,9 +240,50 @@
   "photos/module2/08.jpg"
 ],
 
+"files-fs2-m2-problem": [
+  { "kind": "pdf", "src": "files/Action_Research_Proposal_Lacurom.pdf", "name": "Action Research Proposal" }
+],
+
+"evidence-fs2-m3-reflection": [
+  "photos/module3/01.jpg",
+  "photos/module3/02.jpg",
+  "photos/module3/03.jpg",
+  "photos/module3/04.jpg",
+  "photos/module3/05.jpg",
+  "photos/module3/06.jpg",
+  "photos/module3/07.jpg",
+  "photos/module3/08.jpg"
+],
+
+"evidence-fs2-m4-notes": [
+  "photos/module4/01.jpg",
+  "photos/module4/02.jpg",
+  "photos/module4/03.jpg",
+  "photos/module4/04.jpg",
+  "photos/module4/05.jpg",
+  "photos/module4/06.jpg",
+  "photos/module4/07.jpg",
+  "photos/module4/08.jpg"
+],
+
+"files-fs2-m4-notes": [
+  { "kind": "pdf", "src": "files/Lesson-Plan_Kindergarten.pdf", "name": "Lesson Plan Kindergarten" }
+],
+
+"evidence-fs2-m5-reflection": [
+  "photos/module5/01.jpg",
+  "photos/module5/02.jpg",
+  "photos/module5/03.jpg",
+  "photos/module5/04.jpg",
+  "photos/module5/05.jpg",
+  "photos/module5/06.jpg",
+  "photos/module5/07.jpg",
+  "photos/module5/08.jpg"
+],
+
 "files-fs2-m6-notes": [
-  { "kind": "pdf", "src": "files/DATA_CBAR.pdf", "name": "DATA_CBAR.pdf" }
+  { "kind": "pdf", "src": "files/DATA_CBAR.pdf", "name": "DATA_CBAR.pdf" },
+  { "kind": "pdf", "src": "files/TOS_Kindergarten_Lesson_Lacurom.pdf", "name": "Table of Specifications" }
 ]
 
 }
-

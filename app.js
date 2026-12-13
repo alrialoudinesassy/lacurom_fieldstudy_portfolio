@@ -264,7 +264,10 @@ document.querySelectorAll('.evidence-area').forEach(area => {
   }
   if (!Array.isArray(data[key])) data[key] = [];
 
-  const SLOTS = ['slot-a','slot-b','slot-c','slot-e1','slot-f','slot-e2','slot-g','slot-h','slot-e3','slot-k','slot-l','slot-m','slot-e4','slot-circle'];
+   const isFs2 = document.body.classList.contains('fs2');
+  const SLOTS = isFs2
+    ? ['fs2-a','fs2-b','fs2-c','fs2-d','fs2-e','fs2-f','fs2-g','fs2-h']
+    : ['slot-a','slot-b','slot-c','slot-e1','slot-f','slot-e2','slot-g','slot-h','slot-e3','slot-k','slot-l','slot-m','slot-e4','slot-circle'];
 
   function showPreview() {
     while (data[key].length < SLOTS.length) data[key].push(null);

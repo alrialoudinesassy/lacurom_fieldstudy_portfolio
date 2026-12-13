@@ -1445,4 +1445,25 @@ body.dark .feed-steps p { background: #2d3548; }
 @media (max-width: 700px) {
   .evidence-area { overflow-x: auto; }
   .evidence-preview { min-width: 560px; }
+  body.fs2 .evidence-preview { min-width: 0; }
 }
+
+body.fs2 .evidence-preview {
+  display: block;
+  position: relative;
+  aspect-ratio: 497 / 358;
+  height: auto;
+  gap: 0;
+}
+body.fs2 .collage-slot {
+  position: absolute;
+  border-radius: 0;
+}
+body.fs2 .fs2-a { left: 0; top: 0; width: 43.46%; height: 32.4%; }
+body.fs2 .fs2-b { left: 45.07%; top: 0; width: 23.94%; height: 32.4%; }
+body.fs2 .fs2-c { left: 70.42%; top: 0; width: 29.58%; height: 64.53%; }
+body.fs2 .fs2-d { left: 0; top: 34.64%; width: 24.55%; bottom: 0; height: auto; }
+body.fs2 .fs2-e { left: 26.16%; top: 34.64%; width: 42.86%; height: 29.89%; }
+body.fs2 .fs2-f { left: 26.16%; top: 67.04%; width: 23.74%; bottom: 0; height: auto; }
+body.fs2 .fs2-g { left: 51.11%; top: 67.04%; width: 23.94%; bottom: 0; height: auto; }
+body.fs2 .fs2-h { left: 76.46%; top: 67.04%; width: 23.54%; bottom: 0; height: auto; }

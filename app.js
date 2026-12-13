@@ -125,6 +125,9 @@ if (clearedSample && data['u2-gate-status'] === 'Yes' && data['u2-gate-notes'] =
 }
 if (clearedSample) saveData(data);
 
+const evidenceRefreshers = [];
+const fileRefreshers = [];
+
 async function loadOfficialAnswers() {
   try {
     const res = await fetch('./answers.json');
@@ -399,28 +402,31 @@ document.querySelectorAll('.evidence-area').forEach(area => {
   }
 
   function showFiles() {
-    filePreview.innerHTML = '';
-    data[fileKey].forEach((item, index) => {
-      const fileButton = document.createElement('button');
-      fileButton.type = 'button';
-      fileButton.className = 'attached-file';
-      fileButton.textContent = item.name || 'File';
-      fileButton.addEventListener('click', () => openAttachedFile(item));
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.className = 'btn btn-outline remove-evidence-btn';
-      remove.textContent = 'Remove';
-      remove.addEventListener('click', () => {
-        data[fileKey].splice(index, 1);
-        saveData(data);
-        showFiles();
-      });
-      filePreview.appendChild(fileButton);
-      filePreview.appendChild(remove);
+  filePreview.innerHTML = '';
+  fileBtn.classList.toggle('is-small', data[fileKey].length > 0);
+  data[fileKey].forEach((item, index) => {
+    const fileButton = document.createElement('button');
+    fileButton.type = 'button';
+    fileButton.className = 'attached-file';
+    fileButton.textContent = item.name || 'File';
+    fileButton.addEventListener('click', () => openAttachedFile(item));
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'file-remove';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Remove file');
+    remove.addEventListener('click', () => {
+      data[fileKey].splice(index, 1);
+      saveData(data);
+      showFiles();
     });
-  }
+    filePreview.appendChild(fileButton);
+    filePreview.appendChild(remove);
+  });
+}
 
   showFiles();
+  fileRefreshers.push(showFiles);
   fileBtn.addEventListener('click', () => fileInput.click());
   fileInput.addEventListener('change', () => {
     const files = Array.from(fileInput.files || []);
@@ -661,7 +667,8 @@ updateProgress();
 loadOfficialAnswers().then(() => {
   renderSubmittedAnswers();
   evidenceRefreshers.forEach(fn => fn());
-  renderDashboard();
+  evidenceRefreshers.forEach(fn => fn());
+  fileRefreshers.forEach(fn => fn());
   updateFloatProgress();
   const hash = location.hash.slice(1);
   if (hash && document.getElementById(hash)) showSection(hash);

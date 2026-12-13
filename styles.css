@@ -336,15 +336,34 @@ textarea {
   margin-top: 0.35rem;
 }
 .add-file-btn { margin-top: 0.7rem; }
+.btn.add-file-btn.is-small {
+  padding: 0.28rem 0.55rem;
+  font-size: 0.75rem;
+}
 .attached-file {
   display: inline-block;
-  margin: 0.45rem 0.45rem 0 0;
-  background: #f0f4f8;
-  border: 1px solid var(--gray-border);
+  margin: 0.45rem 0.35rem 0 0;
+  background: #d7ecff;
+  border: 1px solid #8ec4ef;
   border-radius: 8px;
   padding: 0.35rem 0.7rem;
   cursor: pointer;
-  color: var(--wvsu-blue-dark);
+  color: #0a4d8c;
+  vertical-align: middle;
+}
+.file-remove {
+  width: 22px;
+  height: 22px;
+  margin: 0.45rem 0.5rem 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #e8f3fc;
+  color: #0a4d8c;
+  font-size: 1rem;
+  line-height: 22px;
+  cursor: pointer;
+  vertical-align: middle;
 }
 .file-viewer {
   display: none;

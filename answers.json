@@ -216,6 +216,33 @@
     "photos/unit6/12.jpg",
     "photos/unit6/13.jpg",
     "photos/unit6/14.jpg"
-  ]
+  ],
+
+  "evidence-fs2-m1-reflection": [
+  "photos/module1/01.jpg",
+  "photos/module1/02.jpg",
+  "photos/module1/03.jpg",
+  "photos/module1/04.jpg",
+  "photos/module1/05.jpg",
+  "photos/module1/06.jpg",
+  "photos/module1/07.jpg",
+  "photos/module1/08.jpg"
+],
+
+"evidence-fs2-m2-problem": [
+  "photos/module2/01.jpg",
+  "photos/module2/02.jpg",
+  "photos/module2/03.jpg",
+  "photos/module2/04.jpg",
+  "photos/module2/05.jpg",
+  "photos/module2/06.jpg",
+  "photos/module2/07.jpg",
+  "photos/module2/08.jpg"
+],
+
+"files-fs2-m6-notes": [
+  { "kind": "pdf", "src": "files/DATA_CBAR.pdf", "name": "DATA_CBAR.pdf" }
+]
+
 }
 

@@ -1430,6 +1430,18 @@ body.dark .feed-steps p { background: #2d3548; }
   font-size: 0.68rem;
   background: #fff;
 }
+
+.collage-slot.has-photo .slot-actions {
+  display: none;
+}
+.collage-slot.has-photo.is-open .slot-actions {
+  display: flex;
+}
+.collage-slot.has-photo img,
+.collage-slot.has-photo video {
+  cursor: pointer;
+}
+
 @media (max-width: 700px) {
   .evidence-area { overflow-x: auto; }
   .evidence-preview { min-width: 560px; }

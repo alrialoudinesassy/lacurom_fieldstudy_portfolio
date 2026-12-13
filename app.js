@@ -12,7 +12,97 @@ function loadData() {
 }
 
 function saveData(data) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  const json = JSON.stringify(data);
+  try {
+    localStorage.setItem(STORAGE_KEY, json);
+  } catch (e) {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(STORAGE_KEY, json);
+  }
+}
+
+function shrinkImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const max = 1100;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (w > max || h > max) {
+        if (w >= h) { h = Math.round(h * max / w); w = max; }
+        else { w = Math.round(w * max / h); h = max; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, w);
+      canvas.height = Math.max(1, h);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL('image/jpeg', 0.72));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject();
+    };
+    img.src = url;
+  });
+}
+
+function readPhoto(file) {
+  const isVideo = file.type.startsWith('video') || /\.(mp4|mov|webm|mkv)$/i.test(file.name || '');
+  if (isVideo) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve({ type: 'video', src: reader.result, name: file.name });
+      reader.readAsDataURL(file);
+    });
+  }
+  return shrinkImageFile(file).then(src => ({ type: 'image', src, name: file.name }));
+}
+
+function shrinkDataUrl(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1100;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (w <= max && h <= max && src.length < 220000) { resolve(src); return; }
+      if (w > max || h > max) {
+        if (w >= h) { h = Math.round(h * max / w); w = max; }
+        else { w = Math.round(w * max / h); h = max; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, w);
+      canvas.height = Math.max(1, h);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL('image/jpeg', 0.72));
+    };
+    img.onerror = () => resolve(src);
+    img.src = src;
+  });
+}
+
+async function compactStoredPhotos() {
+  const jobs = [];
+  Object.keys(data).forEach(key => {
+    const value = data[key];
+    if (typeof value === 'string' && value.startsWith('data:image') && value.length > 220000) {
+      jobs.push(shrinkDataUrl(value).then(src => { if (src !== value) data[key] = src; }));
+    } else if (Array.isArray(value)) {
+      value.forEach((item, index) => {
+        if (item && typeof item.src === 'string' && item.src.startsWith('data:image') && item.src.length > 220000) {
+          jobs.push(shrinkDataUrl(item.src).then(src => {
+            if (src !== item.src) data[key][index] = { ...item, type: item.type || 'image', src };
+          }));
+        }
+      });
+    }
+  });
+  if (!jobs.length) return;
+  await Promise.all(jobs);
+  try { saveData(data); } catch (e) {}
+  evidenceRefreshers.forEach(fn => fn());
 }
 
 let data = loadData();
@@ -180,13 +270,23 @@ document.querySelectorAll('.evidence-area').forEach(area => {
     while (data[key].length < SLOTS.length) data[key].push(null);
     preview.innerHTML = '';
     SLOTS.forEach((slotName, index) => {
-      const item = data[key][index];
+      let item = data[key][index];
+      if (typeof item === 'string' && item) item = { type: 'image', src: item, name: 'Photo' };
       const wrap = document.createElement('div');
       wrap.className = 'collage-slot ' + slotName + (slotName === 'slot-circle' ? ' is-circle' : '');
       if (item && item.type === 'video') {
         wrap.innerHTML = `<video src="${item.src}" controls></video>`;
       } else if (item && item.src) {
         wrap.innerHTML = `<img src="${item.src}" alt="${item.name || 'Photo'}">`;
+      }
+            if (item && item.src) {
+        wrap.classList.add('has-photo');
+        wrap.addEventListener('click', (e) => {
+          if (e.target.closest('.slot-actions')) return;
+          const open = wrap.classList.contains('is-open');
+          preview.querySelectorAll('.collage-slot.is-open').forEach(el => el.classList.remove('is-open'));
+          if (!open) wrap.classList.add('is-open');
+        });
       }
       const actions = document.createElement('div');
       actions.className = 'slot-actions';
@@ -201,16 +301,12 @@ document.querySelectorAll('.evidence-area').forEach(area => {
       add.addEventListener('click', () => fileInput.click());
       fileInput.addEventListener('change', () => {
         const file = fileInput.files && fileInput.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const isVideo = file.type.startsWith('video') || /\.(mp4|mov|webm|mkv)$/i.test(file.name);
-          data[key][index] = { type: isVideo ? 'video' : 'image', src: reader.result, name: file.name };
+                readPhoto(file).then(item => {
+          data[key][index] = item;
           try { saveData(data); }
           catch (e) { alert('That photo is too large to save in this browser. Try a smaller file.'); }
           showPreview();
-        };
-        reader.readAsDataURL(file);
+        }).catch(() => alert('That photo could not be added. Try a different file.'));
       });
       const remove = document.createElement('button');
       remove.type = 'button';
@@ -560,6 +656,7 @@ function renderSubmittedAnswers(unitId) {
 updateProgress();
 loadOfficialAnswers().then(() => {
   renderSubmittedAnswers();
+  evidenceRefreshers.forEach(fn => fn());
   renderDashboard();
   updateFloatProgress();
   const hash = location.hash.slice(1);
@@ -718,5 +815,6 @@ function wrapUnitSections() {
   });
 }
 wrapUnitSections();
+compactStoredPhotos();
 
 console.log('WVSU Field Study Workbook loaded. Progress saved locally.');

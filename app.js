@@ -857,13 +857,17 @@ function renderDashboard() {
 }
 
 function wrapUnitSections() {
-  ['unit2', 'unit3', 'unit4', 'unit5', 'unit6'].forEach(id => {
+  ['unit2', 'unit3', 'unit4', 'unit5', 'unit6', 'fs2-mod1', 'fs2-mod2', 'fs2-mod3', 'fs2-mod4', 'fs2-mod5', 'fs2-mod6', 'fs2-mod7'].forEach(id => {
     const section = document.getElementById(id);
     if (!section) return;
     section.classList.add('unit-feed');
     const kids = Array.from(section.children);
     let body = null;
     kids.forEach(node => {
+      if (node.id === 'fs2-teacher') {
+        body = null;
+        return;
+      }
       if (node.tagName === 'H3') {
         const card = document.createElement('article');
         card.className = 'feed-card';

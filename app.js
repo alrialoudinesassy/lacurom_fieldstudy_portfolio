@@ -599,18 +599,38 @@ document.getElementById('note-modal').addEventListener('click', (e) => {
 
 function renderPortfolioSummary() {
   const container = document.getElementById('portfolio-summary');
-  const keys = Object.keys(data).filter(k => k.startsWith('u') && data[k] && data[k].toString().trim());
-  if (keys.length === 0) {
-    container.innerHTML = '<p>No entries yet. Start filling units to see my portfolio grow.</p>';
-  }
+  const isFs2 = document.body.classList.contains('fs2');
+  const sections = isFs2
+    ? [
+        { label: 'M1', id: 'fs2-mod1' },
+        { label: 'M2', id: 'fs2-mod2' },
+        { label: 'M3', id: 'fs2-mod3' },
+        { label: 'M4', id: 'fs2-mod4' },
+        { label: 'M5', id: 'fs2-mod5' },
+        { label: 'M6', id: 'fs2-mod6' },
+        { label: 'M7', id: 'fs2-mod7' }
+      ]
+    : [
+        { label: 'U1', id: 'unit1' },
+        { label: 'U2', id: 'unit2' },
+        { label: 'U3', id: 'unit3' },
+        { label: 'U4', id: 'unit4' },
+        { label: 'U5', id: 'unit5' },
+        { label: 'U6', id: 'unit6' }
+      ];
+
   let html = '<p>I have filled content in the following areas:</p><ul>';
-  const units = {};
-  keys.forEach(k => {
-    const unit = k.split('-')[0].toUpperCase();
-    units[unit] = (units[unit] || 0) + 1;
-  });
-  Object.entries(units).forEach(([u, count]) => {
-    html += `<li>${u}: ${count} field(s) completed</li>`;
+  sections.forEach(({ label, id }) => {
+    const sec = document.getElementById(id);
+    if (!sec) return;
+    const textCount = Array.from(sec.querySelectorAll('textarea, input[type="text"], select'))
+      .filter(el => el.value && el.value.trim()).length;
+    const fileCount = Array.from(sec.querySelectorAll('.evidence-area'))
+      .reduce((sum, area) => {
+        const key = 'files-' + area.dataset.evidence;
+        return sum + (Array.isArray(data[key]) ? data[key].length : 0);
+      }, 0);
+    html += `<li>${label}: ${textCount + fileCount} field(s) completed</li>`;
   });
   html += '</ul>';
   container.innerHTML = html;

@@ -512,6 +512,12 @@ body.fs2 .fs2-h { left: 76.46%; top: 67.04%; width: 23.54%; bottom: 0; height: a
   margin-top: 0.35rem;
 }
 .add-file-btn { margin-top: 0.7rem; }
+.file-label {
+  margin: 0.85rem 0 0.3rem;
+  font-weight: 700;
+  color: var(--wvsu-blue);
+}
+.file-label + .add-file-btn { margin-top: 0; }
 .btn.add-file-btn.is-small {
   padding: 0.28rem 0.55rem;
   font-size: 0.75rem;

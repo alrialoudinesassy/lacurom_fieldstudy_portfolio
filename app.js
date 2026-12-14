@@ -671,6 +671,7 @@ loadOfficialAnswers().then(() => {
   evidenceRefreshers.forEach(fn => fn());
   fileRefreshers.forEach(fn => fn());
   updateFloatProgress();
+  renderCalendar();
   const hash = location.hash.slice(1);
   if (hash && document.getElementById(hash)) showSection(hash);
 });

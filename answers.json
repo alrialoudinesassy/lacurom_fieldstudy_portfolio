@@ -290,11 +290,24 @@
   "photos/module5/08.jpg"
 ],
 
+"files-fs2-m5-reflection": [
+  {
+    "kind": "pdf",
+    "src": "files/TOS_Kindergarten_Lesson_Lacurom.pdf",
+    "name": "Table of Specifications"
+  }
+],
+
 "files-fs2-m6-notes": [
   {
     "kind": "pdf",
     "src": "files/TOS_Kindergarten_Lesson_Lacurom.pdf",
     "name": "Table of Specifications"
+  },
+  {
+    "kind": "file",
+    "src": "files/Capstone_Portfolio_AR_Proposal.docx",
+    "name": "Capstone_Portfolio_AR_Proposal.docx"
   }
 ],
 
@@ -456,6 +469,14 @@
 "fs2-m3-r6-mon": "✓",
 "fs2-m3-r6-wed": "✓",
 "fs2-m3-reflection": "During my assistance on Monday and Wednesday, I observed that the classroom routines are well-established. The morning entry is organized because we check if the children brought their assignments, and attendance is carefully monitored per assigned table. Material distribution is also systematic since each practice teacher is assigned to a specific table. The physical environment is comfortable because of the air conditioning, and even with a large number of students, there are enough practice teachers to assist, so the class remains manageable. Transitions are smooth because the students already know the routine and what is expected of them. During dismissal, songs and rules help the children pack up and line up in an orderly way. Overall, the cooperating teacher’s classroom management style is consistent and structured, which helps the students stay on task and reduces confusion during daily activities.",
+
+"fs2-m4-q1": "Yes. The objectives are aligned with the National Kindergarten Curriculum Guide. They cover multiple domains such as Socio-Emotional Development (recognizing school helpers and showing respect), Language, Literacy, and Communication (identifying the letter name and sound of “e”), Physical Health and Motor Development (gross and fine motor skills), and Mathematics (counting objects up to 12 and recognizing numerals). The objectives are specific, measurable, and appropriate for kindergarten learners.",
+"fs2-m4-q2": "The lesson begins with a review of the previous topic to activate prior knowledge, then moves to an engaging introduction of school helpers using pictures and an interactive presentation. This is followed by guided activities such as identifying helpers, letter-sound practice, and hands-on counting tasks. The sequence gradually shifts from teacher-supported motivation and modeling to learner participation and independent practice, allowing for continuous checking of understanding throughout the session.",
+"fs2-m4-q3": "The plan accommodates diverse learners through varied activities that address different learning styles. Visual learners are supported by pictures and the PowerPoint presentation, kinesthetic learners engage in gross and fine motor activities, and auditory learners benefit from songs, stories, and oral questioning. Learners who need more time or support receive repeated instructions and teacher guidance, while faster learners can still participate actively in the interactive and hands-on tasks.",
+
+"fs2-m5-q1": "The students achieved most of the lesson objectives during my teaching demonstration. Based on their participation, responses, and performance in the activities, I observed that they understood the key concepts discussed in the lesson. Most of them were able to answer the questions correctly, participate in classroom discussions, and complete the given tasks. However, a few students needed additional guidance and explanation to fully understand the lesson. Overall, I can say that my lesson objectives were successfully achieved because the majority of the students demonstrated learning and understanding of the topic.",
+"fs2-m5-q2": "During my lesson delivery, I experienced some unexpected classroom situations. Some students became distracted and talked with their classmates while I was discussing the lesson. There were also students who had difficulty understanding the instructions and answering the questions. Instead of allowing these situations to interrupt the lesson, I remained calm and adjusted my teaching approach. I repeated and simplified the instructions, provided additional examples, and asked follow-up questions to get the students' attention. I also encouraged students to participate by giving them opportunities to share their answers. Through these adjustments, I was able to manage the classroom effectively and continue the lesson smoothly.",
+"fs2-m5-q3": "The students responded positively to the instructional strategies I used during the lesson. The activities, questioning techniques, and examples helped make the discussion more interesting and understandable. I noticed that students became more engaged and motivated when they were given opportunities to participate and share their ideas. The use of interactive activities also helped them understand the lesson better and apply what they had learned. Although some students were initially shy and hesitant to answer, they gradually became more confident with my encouragement and guidance. This experience showed me that using appropriate and engaging teaching strategies can improve students' participation, confidence, and understanding.",
 
 "fs2-m6-q1": "Yes, the assessment tool measures more than basic memorization. The Table of Specifications includes items under Remembering, Understanding, and Applying. For example, recognizing school helpers and identifying letter sounds involve understanding and application, not just recall. The performance-based checklist also allows observation of how children use the skills, not only whether they can memorize them.",
 "fs2-m6-q2": "From the Kindergarten Readiness Assessment booklets of the selected learners, the most common difficulty is in letter recognition and sound recognition. Many children still mark letters and sounds incorrectly, especially when connecting the visual form of the letter to its sound. Counting and recognizing numerals appear stronger in comparison, while letter-sound correspondence remains the weakest area.",

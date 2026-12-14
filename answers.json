@@ -303,19 +303,14 @@
     "kind": "pdf",
     "src": "files/TOS_Kindergarten_Lesson_Lacurom.pdf",
     "name": "Table of Specifications"
-  },
-  {
-    "kind": "file",
-    "src": "files/Capstone_Portfolio_AR_Proposal.docx",
-    "name": "Capstone_Portfolio_AR_Proposal.docx"
   }
 ],
 
 "files-fs2-ar-proposal": [
   {
-    "kind": "file",
-    "src": "files/Capstone_Portfolio_AR_Proposal.docx",
-    "name": "Capstone_Portfolio_AR_Proposal.docx"
+    "kind": "pdf",
+    "src": "files/Capstone_Portfolio_AR_Proposal_Lacurom.pdf",
+    "name": "Capstone_Portfolio_AR_Proposal_Lacurom.pdf"
   }
 ],
 

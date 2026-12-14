@@ -1148,6 +1148,18 @@ body.reading-mode section { box-shadow: none; border: none; }
   text-align: center;
   animation: revealText 1.8s ease;
 }
+body.fs1 .reveal-overlay {
+  background: #071428 url("photos/alria-answers.png") center / contain no-repeat;
+}
+body.fs1 .reveal-text {
+  display: none;
+}
+body.fs2 .reveal-overlay {
+  background: #03140f url("photos/alria-answers-fs2.png") center / contain no-repeat;
+}
+body.fs2 .reveal-text {
+  display: none;
+}
 @keyframes revealFade {
   0% { opacity: 0; }
   15% { opacity: 1; }

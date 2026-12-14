@@ -1638,25 +1638,6 @@ body.dark .feed-steps p { background: #2d3548; }
 .fs2-section .evidence-area {
   margin: 1.15rem 0 1.25rem;
 }
-.fs2-section .module7-attachment {
-  margin: 1rem 0 1.25rem;
-  overflow: hidden;
-  border: 1px solid #b9d4d3;
-  border-radius: 2rem;
-  background: #fff;
-}
-.fs2-section .module7-attachment .evidence-area {
-  margin: 0;
-  padding: 1rem 2.75rem 1.25rem;
-}
-.fs2-section .module7-attachment-label {
-  margin: 0;
-  padding: 1.7rem 2.75rem;
-  background: #087b79;
-  color: #fff;
-  font-size: 1.65rem;
-  font-weight: 700;
-}
 .fs2-section .matrix,
 .fs2-section .checklist {
   margin: 0.85rem 0 1.25rem;

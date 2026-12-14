@@ -865,7 +865,7 @@ function wrapUnitSections() {
     const kids = Array.from(section.children);
     let body = null;
     kids.forEach(node => {
-      if (node.id === 'fs2-teacher') {
+      if (node.id === 'fs2-teacher' || node.id === 'fs2-profile') {
         body = null;
         return;
       }

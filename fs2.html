@@ -107,11 +107,6 @@
         <button class="btn btn-outline" onclick="shareUnit('fs2-mod1')">Share Unit</button>
       </div>
       <div class="objectives">
-        <p><strong>Name of Resource Teacher:</strong> <input type="text" class="autosave" data-key="fs2-m1-rt" style="max-width:220px; display:inline-block;"></p>
-        <p><strong>School:</strong> <input type="text" class="autosave" data-key="fs2-m1-school" style="max-width:200px; display:inline-block;"> &nbsp; <strong>Grade Level:</strong> <input type="text" class="autosave" data-key="fs2-m1-grade" style="max-width:120px; display:inline-block;"></p>
-        <p><strong>Date Observed:</strong> <input type="date" class="autosave" data-key="fs2-m1-date" style="max-width:160px; display:inline-block;"> &nbsp; <strong>Signature of RT:</strong> <input type="text" class="autosave" data-key="fs2-m1-sig" style="max-width:160px; display:inline-block;"></p>
-      </div>
-      <div class="objectives">
         <strong>Learning Outcome:</strong> The student reflects on a memorable teacher and identifies teaching behaviors that shape their own teaching identity.<br>
         <strong>Time Allotment:</strong> 30–45 minutes
       </div>
@@ -162,6 +157,36 @@
         <input type="file" class="file-input" multiple style="display:none;">
         <div class="file-preview"></div>
       </div>
+      <div id="fs2-profile">
+        <div class="teacher-poster">
+          <div class="teacher-banner">My Profile</div>
+          <div class="teacher-hero">
+            <div class="teacher-photo-wrap" data-photo-key="fs2-profile-photo">
+              <img alt="My photo"><img src="photos/fs2-profile.png" alt="My photo" class="is-set">
+              <button type="button" class="btn btn-outline teacher-photo-btn">Add Photo</button>
+              <input type="file" accept="image/*" class="teacher-photo-input" style="display:none;">
+            </div>
+            <div class="teacher-id">
+              <input type="text" class="autosave teacher-name" data-key="fs2-profile-name" placeholder="Your Name">
+              <input type="text" class="autosave teacher-role" data-key="fs2-profile-role" placeholder="Early Childhood Teacher">
+            </div>
+          </div>
+          <div class="teacher-notebook">
+            <div class="teacher-grid">
+              <div>
+                <h3>About Me</h3>
+                <textarea class="autosave" data-key="fs2-profile-about" placeholder="A short introduction..."></textarea>
+              </div>
+              <div>
+                <h3>Awards</h3>
+                <textarea class="autosave" data-key="fs2-profile-awards" placeholder="Awards or recognitions..."></textarea>
+              </div>
+            </div>
+            <h3>Experience</h3>
+            <textarea class="autosave" data-key="fs2-profile-experience" placeholder="Teaching and field experience..."></textarea>
+          </div>
+        </div>
+      </div>
       <h3>Reflection Paragraph</h3>
       <textarea class="autosave" data-key="fs2-m1-reflection" placeholder="Write your short reflection here..."></textarea>
     </section>
@@ -190,7 +215,6 @@
         <li>Is this problem narrow enough to be addressed within the duration of my FS 2 placement?<br><textarea class="autosave" data-key="fs2-m2-q3"></textarea></li>
       </ul>
       <div class="evidence-area" data-evidence="fs2-m2-problem">
-    
         <input type="file" class="evidence-input" accept="image/*,video/*,.png,.jpg,.jpeg,.jfif,.webp,.gif,.bmp,.heic,.heif,.tif,.tiff,.svg,.avif,.mp4,.mov,.webm,.mkv" multiple style="display:none;">
         <div class="evidence-preview"></div>
         <button type="button" class="btn btn-outline add-file-btn">Attach File</button>
@@ -456,9 +480,9 @@
       <h4>VIII. References</h4>
       <textarea class="autosave" data-key="fs2-ar-refs"></textarea>
       <div class="evidence-area" data-evidence="fs2-ar-proposal">
-      <button type="button" class="btn btn-outline add-file-btn">Attach File</button>
-      <input type="file" class="file-input" multiple style="display:none;">
-      <div class="file-preview"></div>
+        <button type="button" class="btn btn-outline add-file-btn">Attach File</button>
+        <input type="file" class="file-input" multiple style="display:none;">
+        <div class="file-preview"></div>
       </div>
       <h3>Guide Questions Reflection</h3>
       <textarea class="autosave" data-key="fs2-m7-reflection"></textarea>

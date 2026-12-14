@@ -1425,7 +1425,8 @@ body.dark .feed-card,
 body.dark .unit-feed > .objectives { background: #252b3b; border-color: #3a4155; }
 body.dark .feed-steps p { background: #2d3548; }
 
-#fs2-teacher {
+#fs2-teacher,
+#fs2-profile {
   background: transparent;
   border: none;
   box-shadow: none;
@@ -1485,6 +1486,9 @@ body.dark .feed-steps p { background: #2d3548; }
   left: 0.55rem;
   bottom: 0.55rem;
   background: #fff;
+}
+.teacher-photo-wrap img.is-set ~ .teacher-photo-btn {
+  display: none;
 }
 .teacher-id {
   background: var(--wvsu-blue);
@@ -1619,7 +1623,8 @@ body.dark .feed-steps p { background: #2d3548; }
 }
 .fs2-section.unit-feed > .feed-card,
 .fs2-section.unit-feed > .objectives,
-.fs2-section.unit-feed > #fs2-teacher {
+.fs2-section.unit-feed > #fs2-teacher,
+.fs2-section.unit-feed > #fs2-profile {
   margin-bottom: 1.6rem;
 }
 .fs2-section .feed-card h3 {

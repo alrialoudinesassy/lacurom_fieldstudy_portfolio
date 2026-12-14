@@ -1573,14 +1573,17 @@ body.dark .feed-steps p { background: #2d3548; }
   padding: 0.15rem 0 0.4rem;
   resize: vertical;
 }
-#fs2-teacher .teacher-notebook {
+#fs2-teacher .teacher-notebook,
+#fs2-profile .teacher-notebook {
   background-image: none;
   padding: 2.2rem 1.8rem 2rem 2.4rem;
 }
-#fs2-teacher .teacher-notebook h3 {
+#fs2-teacher .teacher-notebook .teacher-heading,
+#fs2-profile .teacher-notebook .teacher-heading {
   margin-bottom: 0.75rem;
 }
-#fs2-teacher .teacher-notebook textarea {
+#fs2-teacher .teacher-notebook textarea,
+#fs2-profile .teacher-notebook textarea {
   min-height: 18rem;
   line-height: 1.7;
   padding: 0.2rem 0.15rem 0.5rem;

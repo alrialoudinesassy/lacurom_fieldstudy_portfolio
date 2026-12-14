@@ -1675,3 +1675,33 @@ body.dark .feed-steps p { background: #2d3548; }
   min-height: 110px;
   padding: 0.15rem 0 0.4rem;
 }
+.home-video-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 0.65rem 0.45rem 0.45rem;
+  margin: 1rem 0;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.home-video-title {
+  margin: 0 0 0.45rem 0.45rem;
+  padding-left: 0.5rem;
+  border-left: 3px solid #d4a017;
+  color: #0b4f6c;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.home-video-frame {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.home-video-frame video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
